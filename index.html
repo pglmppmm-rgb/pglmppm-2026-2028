@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="ms" class="scroll-smooth">
+<html lang="ms">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PGLMPPM - Persatuan Guru Lepasan Maktab Perguruan Perempuan Melayu Melaka (2026–2028)</title>
+    <title>Portal Laporan Aktiviti PGLMPPM (2026–2028)</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Playfair Display (Warisan/Berwibawa) & Plus Jakarta Sans (Moden & Jelas Dibaca) -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome untuk Ikon -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <script>
@@ -31,7 +31,7 @@
                             500: '#2d7c61',
                             600: '#20634d',
                             700: '#1a4f3e',
-                            800: '#143F31', // Hijau Zamrud / Hutan Warisan Rasmi
+                            800: '#143F31',
                             900: '#0E2E24',
                             950: '#071A14',
                         },
@@ -41,14 +41,14 @@
                             200: '#eadcb8',
                             300: '#dec68c',
                             400: '#d0ad5e',
-                            500: '#C5A059', // Emas Lembut Rasmi
+                            500: '#C5A059',
                             600: '#ad843e',
                             700: '#8f6931',
                             800: '#75552c',
                             900: '#604626',
                         },
                         cream: {
-                            50: '#FAF8F3', // Putih Krim Rasmi
+                            50: '#FAF8F3',
                             100: '#F3EFE4',
                             200: '#E5DEC9',
                         }
@@ -57,1602 +57,1212 @@
             }
         }
     </script>
+
     <style>
-        /* Corak Songket / Tradisional Halus pada Latar Hero (Hijau Zamrud & Emas Lembut) */
-        .heritage-pattern {
+        .heritage-bar {
             background-color: #143F31;
-            background-image: radial-gradient(rgba(197, 160, 89, 0.2) 1.5px, transparent 1.5px), radial-gradient(rgba(197, 160, 89, 0.12) 1.5px, #0E2E24 1.5px);
-            background-size: 36px 36px;
-            background-position: 0 0, 18px 18px;
+            background-image: radial-gradient(rgba(197, 160, 89, 0.22) 1.25px, transparent 1.25px);
+            background-size: 28px 28px;
         }
         .card-shadow {
-            box-shadow: 0 10px 30px -5px rgba(20, 63, 49, 0.08), 0 4px 10px -3px rgba(197, 160, 89, 0.1);
+            box-shadow: 0 10px 28px -6px rgba(20, 63, 49, 0.09), 0 4px 10px -4px rgba(197, 160, 89, 0.14);
         }
-        /* Garis Penghubung Hierarki Carta Organisasi (Desktop) */
-        .org-connector-v {
-            width: 2px;
-            height: 28px;
-            background: linear-gradient(to bottom, #C5A059, #143F31);
-            margin: 0 auto;
+
+        /* Lembaran Cetak / PDF 1 Muka Surat (A4) */
+        #print-sheet-container {
+            display: none;
         }
-        .org-branch-line {
-            position: relative;
-        }
-        @media (min-width: 768px) {
-            .org-branch-line::before {
-                content: '';
-                position: absolute;
-                top: -28px;
-                left: 50%;
-                transform: translateX(-50%);
-                width: 2px;
-                height: 28px;
-                background-color: #C5A059;
+
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 9mm;
             }
-        }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #FAF8F3;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #143F31;
-            border-radius: 4px;
+            html, body {
+                background: #FFFFFF !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
+                height: auto !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            body > *:not(#print-sheet-container) {
+                display: none !important;
+            }
+            #print-sheet-container {
+                display: block !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .a4-one-page-sheet {
+                width: 100%;
+                max-height: 277mm;
+                overflow: hidden;
+                page-break-after: avoid;
+                break-after: avoid;
+                page-break-inside: avoid;
+                break-inside: avoid;
+                border: 1.5px solid #143F31;
+                border-radius: 6px;
+                padding: 12px 16px;
+                background: #FFFFFF;
+                color: #0F172A;
+                box-sizing: border-box;
+            }
+            .a4-photo-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+                margin-top: 8px;
+            }
+            .a4-photo-slot {
+                height: 64mm;
+                border: 1px solid #C5A059;
+                border-radius: 5px;
+                overflow: hidden;
+                background: #FAF8F3;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                position: relative;
+            }
+            .a4-photo-slot img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
         }
     </style>
 </head>
 <body class="bg-cream-50 text-slate-800 font-sans antialiased selection:bg-forest-800 selection:text-white">
 
-    <!-- ==================== NOTIFIKASI / TOAST MESSAGE BOX ==================== -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+    <!-- Toast Notifikasi -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-[110] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-    <!-- ==================== BAR NAVIGASI UTAMA ==================== -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gold-200 shadow-sm">
+    <!-- ==================== HEADER BERSIH PORTAL LAPORAN ==================== -->
+    <header class="sticky top-0 z-40 heritage-bar text-white border-b-2 border-gold-500 shadow-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-20">
-                <!-- Logo & Nama Persatuan -->
-                <a href="#utama" class="flex items-center gap-3 group">
-                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-forest-800 to-forest-950 border-2 border-gold-400 flex items-center justify-center text-gold-300 shadow-md group-hover:scale-105 transition-transform">
-                        <!-- Jata / Emblem Vektor Buku & Obor Warisan MPPM -->
-                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-                            <circle cx="12" cy="3" r="1.5" fill="#C5A059" stroke="none"/>
-                        </svg>
+            <div class="flex flex-wrap items-center justify-between gap-3 py-3.5 min-h-[76px]">
+                <!-- Tajuk PGLMPPM -->
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-forest-950/90 border-2 border-gold-400 flex items-center justify-center text-gold-300 shrink-0">
+                        <i class="fa-solid fa-file-lines text-lg"></i>
                     </div>
                     <div>
-                        <span class="block font-serif font-bold text-xl tracking-tight text-forest-900 leading-none">PGLMPPM</span>
-                        <span class="block text-[11px] sm:text-xs font-medium text-gold-700 mt-1">Sesi 2026–2028 • Durian Daun, Melaka</span>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 class="font-serif font-bold text-lg sm:text-xl tracking-tight text-white leading-none">PGLMPPM</h1>
+                            <span class="px-2 py-0.5 rounded-full bg-gold-500/20 border border-gold-400/50 text-gold-300 text-[11px] font-bold">
+                                Portal Laporan Aktiviti 2026–2028
+                            </span>
+                        </div>
+                        <p class="text-[11px] sm:text-xs text-cream-200/90 mt-1">
+                            Persatuan Guru Lepasan Maktab Perguruan Perempuan Melayu Melaka
+                        </p>
                     </div>
-                </a>
+                </div>
 
-                <!-- Menu Desktop -->
-                <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-700">
-                    <a href="#utama" class="hover:text-forest-800 transition-colors py-2">Pengenalan</a>
-                    <a href="#program-kebangsaan" class="hover:text-forest-800 transition-colors py-2">Program Kebangsaan</a>
-                    <a href="#carta-organisasi" class="hover:text-forest-800 transition-colors py-2">Carta Organisasi</a>
-                    <a href="#daftar-ahli" class="px-4 py-2 rounded-xl bg-forest-50 text-forest-800 border border-forest-200 hover:bg-forest-100 transition-colors">
-                        <i class="fa-solid fa-user-plus mr-1.5"></i>Hubungi Cawangan / Daftar
-                    </a>
-                </nav>
+                <!-- Butang Akses Peranan -->
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span id="active-session-badge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-950/90 border border-emerald-400/50 text-emerald-200 text-xs font-bold">
+                        <i class="fa-solid fa-user-check text-emerald-400"></i>
+                        <span id="active-session-label"></span>
+                    </span>
 
-                <!-- Butang Akses Admin & Menu Mudah Alih -->
-                <div class="flex items-center gap-2 sm:gap-3">
-                    <button id="btn-admin-header" onclick="handleAdminButtonClick()" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-forest-800 text-gold-200 hover:bg-forest-900 border border-gold-500/50 shadow-sm transition-all">
-                        <i class="fa-solid fa-shield-halved text-gold-400"></i>
-                        <span id="admin-btn-label">Akses Admin</span>
+                    <button type="button" onclick="openRoleLoginModal('cawangan')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-cream-50 border border-gold-400/50 text-xs sm:text-sm font-semibold transition-colors">
+                        <i class="fa-solid fa-map-pin text-gold-300"></i>
+                        <span>Log Masuk Cawangan</span>
                     </button>
 
-                    <!-- Butang Hamburger Mobile -->
-                    <button onclick="toggleMobileMenu()" aria-label="Menu Utama" class="lg:hidden p-2.5 rounded-xl text-forest-900 hover:bg-forest-50 border border-slate-200">
-                        <i class="fa-solid fa-bars text-lg"></i>
+                    <button type="button" id="btn-admin-access" onclick="openRoleLoginModal('admin')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 text-xs sm:text-sm font-bold shadow transition-colors">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span id="admin-access-label">Setiausaha Agung</span>
+                    </button>
+
+                    <button type="button" id="btn-logout-role" onclick="logoutCurrentRole()" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold transition-colors">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Keluar</span>
                     </button>
                 </div>
             </div>
-        </div>
-
-        <!-- Menu Dropdown Mudah Alih -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gold-200 px-4 pt-3 pb-5 space-y-2 shadow-lg">
-            <a href="#utama" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-forest-50 hover:text-forest-800">Utama & Pengenalan Persatuan</a>
-            <a href="#program-kebangsaan" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-forest-50 hover:text-forest-800">Program Kebangsaan PGLMPPM</a>
-            <a href="#carta-organisasi" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-800 hover:bg-forest-50 hover:text-forest-800">Carta Organisasi Kebangsaan 2026–2028</a>
-            <a href="#daftar-ahli" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl text-base font-bold bg-forest-800 text-white text-center shadow-sm">
-                <i class="fa-solid fa-user-plus mr-2"></i>Hubungi Cawangan / Daftar Ahli
-            </a>
         </div>
     </header>
 
-    <!-- ==================== PANEL PENGURUSAN ADMIN (TERSEMBUNYI SEHINGGA LOG MASUK) ==================== -->
-    <section id="admin-dashboard-section" class="hidden bg-slate-900 text-white border-b-4 border-gold-500 py-8 sm:py-10">
+    <!-- ==================== PANEL KERJA BERDASARKAN PERANAN ==================== -->
+    <section id="role-workspace-section" class="hidden bg-slate-900 text-white border-b-4 border-gold-500 py-7 sm:py-9">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Header Panel Admin -->
-            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-700">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-700">
                 <div>
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-400/40 text-gold-300 text-xs font-semibold mb-2">
-                        <i class="fa-solid fa-circle-check text-emerald-400"></i> Mod Pentadbir Aktif (Simpanan Tempatan Pelayar)
-                    </div>
-                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">Panel Pentadbiran Setiausaha Agung</h2>
-                    <p class="text-slate-300 text-sm mt-1">Pentadbir: <strong class="text-gold-300">Puan Marziyana binti Awang — Setiausaha Agung PGLMPPM (019-6465550)</strong></p>
+                    <span id="workspace-role-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-400/50 text-gold-300 text-xs font-bold mb-2"></span>
+                    <h2 id="workspace-title" class="font-serif text-2xl sm:text-3xl font-bold text-white"></h2>
+                    <p id="workspace-subtitle" class="text-slate-300 text-xs sm:text-sm mt-1"></p>
                 </div>
-                <div class="flex flex-wrap items-center gap-2.5">
-                    <button onclick="exportBackupJSON()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-gold-300 border border-slate-600 text-xs sm:text-sm font-semibold transition-colors">
-                        <i class="fa-solid fa-download mr-1.5"></i>Eksport Sandaran JSON
+
+                <!-- Alat Sandaran JSON (Khas Setiausaha Agung) -->
+                <div id="admin-backup-controls" class="hidden flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="exportBackupJSON()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-gold-300 border border-slate-600 text-xs sm:text-sm font-semibold">
+                        <i class="fa-solid fa-download mr-1.5"></i>Eksport JSON
                     </button>
-                    <label class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-600 text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+                    <label class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-600 text-xs sm:text-sm font-semibold cursor-pointer">
                         <i class="fa-solid fa-upload mr-1.5"></i>Import JSON
                         <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden">
                     </label>
-                    <button onclick="logoutAdmin()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-semibold transition-colors">
-                        <i class="fa-solid fa-right-from-bracket mr-1.5"></i>Log Keluar
-                    </button>
                 </div>
             </div>
 
-            <!-- Tab Navigasi Admin -->
-            <div class="flex flex-wrap gap-2 my-6">
-                <button onclick="switchAdminTab('program')" id="tab-btn-program" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-gold-500 text-slate-950 shadow">
-                    <i class="fa-solid fa-calendar-plus mr-1.5"></i>Tab 1: Urus Program Kebangsaan
+            <!-- Tab Admin (Hanya untuk Setiausaha Agung) -->
+            <div id="admin-tabs-bar" class="hidden flex flex-wrap gap-2 my-5">
+                <button type="button" id="tab-btn-laporan" onclick="switchAdminTab('laporan')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gold-500 text-slate-950">
+                    <i class="fa-solid fa-file-pen mr-1.5"></i>Borang & Senarai Laporan
                 </button>
-                <button onclick="switchAdminTab('cawangan')" id="tab-btn-cawangan" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">
-                    <i class="fa-solid fa-address-book mr-1.5"></i>Tab 2: Kemaskini Contact Cawangan Negeri
-                </button>
-                <button onclick="switchAdminTab('tetapan')" id="tab-btn-tetapan" class="admin-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">
-                    <i class="fa-solid fa-key mr-1.5"></i>Tukar PIN Admin
+                <button type="button" id="tab-btn-kod-negeri" onclick="switchAdminTab('kod-negeri')" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700">
+                    <i class="fa-solid fa-key mr-1.5"></i>Urus Kod Akses Cawangan (11 Negeri)
                 </button>
             </div>
 
-            <!-- TAB 1: URUS PROGRAM KEBANGSAAN (5 MEDAN TEPAT + 2 GAMBAR) -->
-            <div id="admin-tab-program" class="admin-tab-content grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Borang Templet Program Kebangsaan -->
-                <div class="lg:col-span-6 bg-slate-800/90 border border-slate-700 rounded-2xl p-6">
-                    <div class="flex items-center justify-between mb-4">
-                        <h3 id="form-program-title" class="font-serif text-xl font-bold text-gold-300">Masukkan Program Kebangsaan Baharu</h3>
-                        <span class="text-[11px] px-2.5 py-1 rounded bg-forest-800 text-gold-200 font-semibold">5 Medan Rasmi</span>
+            <!-- TAB 1: BORANG LAPORAN AKTIVITI (5 MEDAN + 4 GAMBAR) -->
+            <div id="admin-tab-laporan" class="admin-tab-content mt-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7 bg-slate-800/95 border border-slate-700 rounded-2xl p-5 sm:p-6">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <h3 id="report-form-heading" class="font-serif text-xl font-bold text-gold-300">Masukkan Laporan Aktiviti Baharu</h3>
+                        <span class="text-[11px] px-2.5 py-1 rounded-lg bg-forest-800 text-gold-200 font-bold">Templet 4 Gambar</span>
                     </div>
 
-                    <form id="form-admin-program" onsubmit="saveNationalProgram(event)" class="space-y-4">
-                        <input type="hidden" id="edit-prog-id">
+                    <form id="report-form" onsubmit="saveReport(event)" class="space-y-4">
+                        <input type="hidden" id="edit-report-id">
 
-                        <!-- Medan 1: Nama Program -->
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">1. Nama Program *</label>
-                            <input type="text" id="prog-nama" required placeholder="Contoh: Perhimpunan Agung & Majlis Makan Malam Alumni MPPM 2026" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white text-sm focus:border-gold-400 focus:outline-none">
-                        </div>
-
-                        <!-- Medan 2 & 3: Tarikh & Lokasi -->
+                        <!-- Peringkat & Negeri -->
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">2. Tarikh *</label>
-                                <input type="text" id="prog-tarikh" required placeholder="Contoh: 15 Ogos 2026 (Sabtu)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white text-sm focus:border-gold-400 focus:outline-none">
+                                <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Peringkat Laporan *</label>
+                                <select id="rep-peringkat" onchange="syncFormStateLock()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white text-sm font-semibold focus:border-gold-400 focus:outline-none">
+                                    <option value="Kebangsaan">Kebangsaan</option>
+                                    <option value="Cawangan">Cawangan</option>
+                                </select>
                             </div>
                             <div>
-                                <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">3. Lokasi *</label>
-                                <input type="text" id="prog-lokasi" required placeholder="Contoh: IPG Kampus Perempuan Melayu, Melaka" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white text-sm focus:border-gold-400 focus:outline-none">
+                                <label class="block text-xs font-bold uppercase text-slate-300 mb-1">Negeri *</label>
+                                <select id="rep-negeri" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white text-sm font-semibold focus:border-gold-400 focus:outline-none"></select>
                             </div>
                         </div>
 
-                        <!-- Medan 4: Keterangan -->
+                        <!-- 1. Nama Program -->
                         <div>
-                            <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">4. Keterangan Program *</label>
-                            <textarea id="prog-keterangan" rows="3" required placeholder="Masukkan butiran lengkap program kebangsaan untuk tatapan pengunjung..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white text-sm focus:border-gold-400 focus:outline-none"></textarea>
+                            <label class="block text-xs font-bold uppercase text-slate-300 mb-1">1. Nama Program *</label>
+                            <input type="text" id="rep-nama" required placeholder="Contoh: Bengkel Pemantapan Pedagogi & Ukhuwah Alumni" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white text-sm focus:border-gold-400 focus:outline-none">
                         </div>
 
-                        <!-- Medan 5: Gambar 2 Keping -->
-                        <div class="pt-1">
-                            <label class="block text-xs font-semibold text-gold-300 uppercase mb-2">5. Gambar Program (2 Keping Gambar)</label>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <!-- Slot Gambar 1 -->
-                                <div class="bg-slate-900 border border-slate-600 rounded-xl p-3 space-y-2">
-                                    <div class="flex items-center justify-between">
-                                        <span class="text-xs font-bold text-slate-200">Gambar 1</span>
-                                        <button type="button" onclick="clearProgramImage(1)" class="text-[11px] text-rose-400 hover:underline">Buang</button>
-                                    </div>
-                                    <div id="preview-box-1" class="h-28 rounded-lg bg-slate-800 border border-dashed border-slate-600 flex flex-col items-center justify-center overflow-hidden text-slate-400 text-xs">
-                                        <i class="fa-regular fa-image text-xl mb-1"></i>
-                                        <span>Tiada Gambar 1</span>
-                                    </div>
-                                    <input type="file" id="prog-img-file-1" accept="image/*" onchange="handleImageFileUpload(event, 1)" class="block w-full text-xs text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-gold-500 file:text-slate-950 hover:file:bg-gold-400 cursor-pointer">
-                                    <input type="url" id="prog-img-url-1" oninput="handleImageUrlInput(this.value, 1)" placeholder="Atau tampal pautan URL gambar 1..." class="w-full px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white focus:border-gold-400 focus:outline-none">
-                                </div>
-
-                                <!-- Slot Gambar 2 -->
-                                <div class="bg-slate-900 border border-slate-600 rounded-xl p-3 space-y-2">
-                                    <div class="flex items-center justify-between">
-                                        <span class="text-xs font-bold text-slate-200">Gambar 2</span>
-                                        <button type="button" onclick="clearProgramImage(2)" class="text-[11px] text-rose-400 hover:underline">Buang</button>
-                                    </div>
-                                    <div id="preview-box-2" class="h-28 rounded-lg bg-slate-800 border border-dashed border-slate-600 flex flex-col items-center justify-center overflow-hidden text-slate-400 text-xs">
-                                        <i class="fa-regular fa-image text-xl mb-1"></i>
-                                        <span>Tiada Gambar 2</span>
-                                    </div>
-                                    <input type="file" id="prog-img-file-2" accept="image/*" onchange="handleImageFileUpload(event, 2)" class="block w-full text-xs text-slate-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-gold-500 file:text-slate-950 hover:file:bg-gold-400 cursor-pointer">
-                                    <input type="url" id="prog-img-url-2" oninput="handleImageUrlInput(this.value, 2)" placeholder="Atau tampal pautan URL gambar 2..." class="w-full px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white focus:border-gold-400 focus:outline-none">
-                                </div>
+                        <!-- 2. Tarikh & 3. Lokasi -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-300 mb-1">2. Tarikh *</label>
+                                <input type="text" id="rep-tarikh" required placeholder="Contoh: 12 Disember 2026" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white text-sm focus:border-gold-400 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-300 mb-1">3. Lokasi *</label>
+                                <input type="text" id="rep-lokasi" required placeholder="Contoh: Dewan Seri Melaka / IPG KPM" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white text-sm focus:border-gold-400 focus:outline-none">
                             </div>
                         </div>
 
-                        <div class="flex items-center gap-2 pt-2">
-                            <button type="submit" class="flex-1 py-3 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-slate-950 font-bold text-sm transition-colors">
-                                <i class="fa-solid fa-floppy-disk mr-1.5"></i>Simpan & Siarkan Program
+                        <!-- 4. Keterangan -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-300 mb-1">4. Keterangan Laporan *</label>
+                            <textarea id="rep-keterangan" rows="3" required placeholder="Ringkasan perjalanan aktiviti, kehadiran, pencapaian dan impak..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white text-sm focus:border-gold-400 focus:outline-none"></textarea>
+                        </div>
+
+                        <!-- 5. Gambar 4 Keping (Grid 2x2) -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gold-300 mb-2">5. Gambar Laporan (4 Keping — Grid 2×2)</label>
+                            <div id="form-photo-slots" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                        </div>
+
+                        <div class="flex items-center gap-2.5 pt-2">
+                            <button type="submit" class="flex-1 py-3 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-slate-950 font-extrabold text-sm transition-colors">
+                                <i class="fa-solid fa-floppy-disk mr-1.5"></i>Simpan Laporan Aktiviti
                             </button>
-                            <button type="button" id="btn-cancel-edit-prog" onclick="resetProgramForm()" class="hidden py-3 px-4 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-sm font-semibold">
+                            <button type="button" id="btn-cancel-edit-report" onclick="resetReportForm()" class="hidden py-3 px-4 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-sm font-semibold">
                                 Batal
                             </button>
                         </div>
                     </form>
                 </div>
 
-                <!-- Senarai Program Kebangsaan Disiarkan -->
-                <div class="lg:col-span-6 bg-slate-800/90 border border-slate-700 rounded-2xl p-6 flex flex-col justify-between">
-                    <div>
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                            <h3 class="font-serif text-xl font-bold text-white">Senarai Program Kebangsaan</h3>
-                            <button onclick="resetProgramsToTemplate()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-gold-300 border border-slate-600">
-                                <i class="fa-solid fa-rotate-left mr-1"></i>Reset ke Templet Kosong
-                            </button>
-                        </div>
-                        <p class="text-xs text-slate-400 mb-4">
-                            Nota: Jika tiada program dimasukkan, laman awam akan memaparkan kad <strong>Templet Program Kebangsaan</strong> secara lalai.
-                        </p>
-                        <div id="admin-program-list" class="space-y-3 max-h-[520px] overflow-y-auto pr-1">
-                            <!-- Diisi oleh JS -->
-                        </div>
+                <!-- Senarai Laporan Dalam Skop Peranan -->
+                <div class="lg:col-span-5 bg-slate-800/95 border border-slate-700 rounded-2xl p-5 sm:p-6">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <h3 class="font-serif text-lg font-bold text-white">Laporan Boleh Diurus</h3>
+                        <span id="workspace-report-count" class="text-xs px-2.5 py-1 rounded-full bg-slate-700 text-gold-300 font-bold">0</span>
                     </div>
+                    <div id="workspace-report-list" class="space-y-2.5 max-h-[680px] overflow-y-auto pr-1"></div>
                 </div>
             </div>
 
-            <!-- TAB 2: KEMASKINI CONTACT PENGERUSI & SETIAUSAHA CAWANGAN NEGERI -->
-            <div id="admin-tab-cawangan" class="admin-tab-content hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Borang Kemaskini Contact Negeri -->
-                <div class="lg:col-span-5 bg-slate-800/90 border border-slate-700 rounded-2xl p-6">
-                    <h3 class="font-serif text-xl font-bold text-gold-300 mb-2">Kemaskini Contact Cawangan Negeri</h3>
-                    <p class="text-xs text-slate-400 mb-4">Pilih negeri di bawah untuk mengemaskini nama atau no. telefon Pengerusi Cawangan & Setiausaha Cawangan.</p>
-
-                    <form onsubmit="saveBranchContacts(event)" class="space-y-4">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Pilih Cawangan Negeri</label>
-                            <select id="admin-branch-state-select" onchange="loadBranchToAdminForm(this.value)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white font-semibold text-sm focus:border-gold-400 focus:outline-none">
-                                <!-- Diisi 11 negeri -->
-                            </select>
-                        </div>
-
-                        <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-700 space-y-3">
-                            <p class="text-xs font-bold text-gold-300 uppercase"><i class="fa-solid fa-user-tie mr-1"></i> Pengerusi Cawangan</p>
-                            <div>
-                                <label class="block text-[11px] text-slate-400 mb-1">Nama Penuh</label>
-                                <input type="text" id="edit-chair-name" required class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-600 text-white text-sm focus:border-gold-400 focus:outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] text-slate-400 mb-1">No. Telefon</label>
-                                <input type="text" id="edit-chair-phone" required class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-600 text-white text-sm focus:border-gold-400 focus:outline-none">
-                            </div>
-                        </div>
-
-                        <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-700 space-y-3">
-                            <p class="text-xs font-bold text-gold-300 uppercase"><i class="fa-solid fa-user-pen mr-1"></i> Setiausaha Cawangan</p>
-                            <div>
-                                <label class="block text-[11px] text-slate-400 mb-1">Nama Penuh</label>
-                                <input type="text" id="edit-sec-name" required class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-600 text-white text-sm focus:border-gold-400 focus:outline-none">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] text-slate-400 mb-1">No. Telefon</label>
-                                <input type="text" id="edit-sec-phone" required class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-600 text-white text-sm focus:border-gold-400 focus:outline-none">
-                            </div>
-                        </div>
-
-                        <button type="submit" class="w-full py-3 px-4 rounded-xl bg-gold-500 hover:bg-gold-400 text-slate-950 font-bold text-sm transition-colors">
-                            <i class="fa-solid fa-check mr-1.5"></i>Simpan Perubahan Contact Negeri
-                        </button>
-                    </form>
-                </div>
-
-                <!-- Ringkasan Semua 11 Cawangan -->
-                <div class="lg:col-span-7 bg-slate-800/90 border border-slate-700 rounded-2xl p-6">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                        <h3 class="font-serif text-xl font-bold text-white">Direktori Contact 11 Cawangan Negeri</h3>
-                        <button onclick="resetBranchesToDefault()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-gold-300 border border-slate-600">
-                            <i class="fa-solid fa-rotate-left mr-1"></i>Pulihkan Rekod Rasmi 2026–2028
-                        </button>
-                    </div>
-                    <div id="admin-branch-summary-list" class="space-y-2.5 max-h-[500px] overflow-y-auto pr-1">
-                        <!-- Diisi oleh JS -->
-                    </div>
-                </div>
-            </div>
-
-            <!-- TAB 3: TUKAR PIN ADMIN -->
-            <div id="admin-tab-tetapan" class="admin-tab-content hidden max-w-lg bg-slate-800/90 border border-slate-700 rounded-2xl p-6">
-                <h3 class="font-serif text-xl font-bold text-gold-300 mb-2">Tetapan PIN Keselamatan Admin</h3>
-                <p class="text-xs text-slate-300 mb-4">
-                    Secara lalai, log masuk menggunakan PIN <code class="bg-slate-900 px-1.5 py-0.5 rounded text-gold-300">2026</code> atau No. Telefon <code class="bg-slate-900 px-1.5 py-0.5 rounded text-gold-300">0196465550</code>. Anda boleh menetapkan PIN baharu di sini.
-                </p>
-                <form onsubmit="updateAdminPin(event)" class="space-y-4">
+            <!-- TAB 2: URUS KOD AKSES CAWANGAN (SETIAUSAHA AGUNG SAHAJA) -->
+            <div id="admin-tab-kod-negeri" class="admin-tab-content hidden mt-5 bg-slate-800/95 border border-slate-700 rounded-2xl p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Masukkan PIN Baharu *</label>
-                        <input type="text" id="new-admin-pin" required minlength="4" placeholder="Minimum 4 aksara / digit" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-600 text-white text-sm focus:border-gold-400 focus:outline-none">
+                        <h3 class="font-serif text-xl font-bold text-gold-300">Tetapan Kod Akses Setiausaha Cawangan (11 Negeri)</h3>
+                        <p class="text-xs text-slate-300 mt-0.5">Kemaskini PIN khas setiap negeri untuk kegunaan Setiausaha Cawangan masing-masing.</p>
                     </div>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-slate-950 font-bold text-sm">
-                        <i class="fa-solid fa-shield-halved mr-1.5"></i>Kemaskini PIN Admin
+                    <button type="button" onclick="resetStatePinsToDefault()" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-gold-300 text-xs font-semibold">
+                        <i class="fa-solid fa-rotate-left mr-1"></i>Pulihkan Kod Lalai
                     </button>
-                </form>
+                </div>
+                <div id="admin-state-pins-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
             </div>
         </div>
     </section>
 
-    <!-- ==================== BAHAGIAN 1: HERO & PENGENALAN PERSATUAN ==================== -->
-    <main id="utama">
-        <section class="heritage-pattern text-white relative overflow-hidden">
-            <div class="h-1.5 w-full bg-gradient-to-r from-gold-600 via-gold-300 to-gold-600"></div>
+    <!-- ==================== KANDUNGAN UTAMA: PENAPIS, TEMPLET & SENARAI LAPORAN ==================== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10">
 
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                    <!-- Teks Utama Hero -->
-                    <div class="lg:col-span-7 space-y-6">
-                        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-forest-950/80 border border-gold-400/50 text-gold-300 text-xs sm:text-sm font-semibold tracking-wide">
-                            <i class="fa-solid fa-landmark text-gold-400"></i>
-                            <span>Jawatankuasa Kebangsaan Sesi 2026–2028</span>
-                        </div>
-
-                        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight text-white">
-                            Persatuan Guru Lepasan <span class="text-gold-300">Maktab Perguruan Perempuan Melayu</span> Melaka
-                        </h1>
-
-                        <p class="text-base sm:text-lg text-cream-100/95 leading-relaxed max-w-2xl">
-                            Menghimpunkan semula legasi pendidik wanita berwibawa dari bumi bersejarah <strong>Durian Daun, Melaka (sejak 1935)</strong>. Bersama memperkukuh ukhuwah alumni, memartabatkan profesion keguruan, dan mengalu-alukan penyertaan ahli baharu di seluruh negara.
-                        </p>
-
-                        <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
-                            <a href="#daftar-ahli" class="inline-flex items-center justify-center gap-2.5 px-6 py-4 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-300 text-forest-950 font-bold text-base shadow-lg shadow-forest-950/40 transition-all">
-                                <i class="fa-solid fa-user-plus"></i>
-                                <span>Hubungi Cawangan & Daftar Ahli</span>
-                            </a>
-                            <a href="#carta-organisasi" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-base backdrop-blur-sm transition-all">
-                                <span>Carta Organisasi 2026–2028</span>
-                                <i class="fa-solid fa-sitemap text-gold-300 text-sm"></i>
-                            </a>
-                        </div>
-
-                        <!-- Statistik Ringkas -->
-                        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-lg">
-                            <div>
-                                <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-300">1935</p>
-                                <p class="text-xs text-cream-200 mt-0.5">Penubuhan MWTC / MPPM Melaka</p>
-                            </div>
-                            <div>
-                                <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-300">11</p>
-                                <p class="text-xs text-cream-200 mt-0.5">Cawangan Negeri Aktif</p>
-                            </div>
-                            <div>
-                                <p class="font-serif text-2xl sm:text-3xl font-bold text-gold-300">2026–28</p>
-                                <p class="text-xs text-cream-200 mt-0.5">Penggal Kepimpinan</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Kad Ucapan Aluan Yang Dipertua -->
-                    <div class="lg:col-span-5">
-                        <div class="bg-cream-50 text-slate-800 rounded-3xl p-6 sm:p-8 border-2 border-gold-400 shadow-2xl relative">
-                            <div class="flex items-center gap-4 pb-5 border-b border-gold-200">
-                                <div class="w-16 h-16 rounded-2xl bg-forest-800 text-gold-300 flex items-center justify-center shrink-0 border-2 border-gold-400 shadow">
-                                    <i class="fa-solid fa-graduation-cap text-2xl"></i>
-                                </div>
-                                <div>
-                                    <span class="text-xs font-bold uppercase tracking-wider text-forest-700">Ucapan Aluan Kepimpinan</span>
-                                    <h2 class="font-serif text-lg sm:text-xl font-bold text-forest-950 leading-snug">Dr. Hjh Zainun binti Ishak</h2>
-                                    <p class="text-xs font-semibold text-gold-700">Yang Dipertua PGLMPPM (2026–2028)</p>
-                                </div>
-                            </div>
-
-                            <blockquote class="mt-5 text-sm sm:text-base text-slate-700 italic leading-relaxed">
-                                “Budi dan jasa yang disemai di Durian Daun tidak pernah luntur dimamah waktu. Melalui PGLMPPM, kita menyatukan semula seluruh bekas penuntut MPPM dari Perlis hingga ke Johor untuk saling menyantuni, berkongsi kepakaran, dan terus menjadi suri teladan pendidik bangsa.”
-                            </blockquote>
-
-                            <div class="mt-6 pt-4 border-t border-gold-200 flex items-center justify-between text-xs text-slate-600">
-                                <span><i class="fa-solid fa-location-dot text-forest-700 mr-1"></i> Durian Daun, Melaka</span>
-                                <span class="font-semibold text-forest-800">Ilmu Suluh Hidup</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== SEJARAH, VISI, MISI & OBJEKTIF ==================== -->
-        <section id="sejarah-misi" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-14">
-                <span class="text-xs font-bold uppercase tracking-widest text-gold-700 bg-gold-100 px-3.5 py-1.5 rounded-full">Warisan & Jati Diri</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest-900 mt-3">Mengenai PGLMPPM & Legasi Durian Daun</h2>
-                <p class="text-slate-600 mt-3 text-base leading-relaxed">
-                    Menelusuri akar sejarah institusi latihan perguruan wanita terulung di Malaysia yang melahirkan ribuan tokoh pendidik, pentadbir, dan pemimpin masyarakat.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                <div class="lg:col-span-6 bg-white rounded-3xl p-7 sm:p-9 border border-gold-200 card-shadow space-y-4">
-                    <div class="w-12 h-12 rounded-2xl bg-forest-50 text-forest-800 flex items-center justify-center text-xl border border-forest-100">
-                        <i class="fa-solid fa-book-open-reader"></i>
-                    </div>
-                    <h3 class="font-serif text-2xl font-bold text-forest-900">Sejarah Maktab Perguruan Perempuan Melayu Melaka (MPPM)</h3>
-                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                        Ditubuhkan pada tahun <strong>1935</strong> sebagai <em>Malay Women’s Training College (MWTC)</em> di Durian Daun, Melaka, institusi bersejarah ini menjadi mercu tanda pendidikan guru wanita Melayu pertama di Tanah Melayu.
-                    </p>
-                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                        Kini dikenali sebagai <strong>Institut Pendidikan Guru (IPG) Kampus Perempuan Melayu Melaka</strong>, semangat kekeluargaan dan disiplin tinggi yang dipupuk di kolej kediaman serta dewan kuliah terus hidup melalui penubuhan <strong>PGLMPPM</strong> sebagai wadah rasmi alumni seluruh Malaysia.
-                    </p>
-                    <div class="p-4 rounded-2xl bg-cream-100 border border-gold-200 flex items-start gap-3">
-                        <i class="fa-solid fa-quote-left text-gold-600 text-lg mt-0.5"></i>
-                        <p class="text-xs sm:text-sm text-forest-900 font-medium">
-                            Keahlian terbuka kepada semua bekas guru pelatih / siswazah yang pernah mengikuti latihan perguruan di MWTC / MPPM / IPG Kampus Perempuan Melayu Melaka.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="lg:col-span-6 space-y-5">
-                    <div class="bg-white rounded-2xl p-6 border border-gold-200 card-shadow flex gap-4">
-                        <div class="w-11 h-11 rounded-xl bg-gold-100 text-gold-700 flex items-center justify-center shrink-0 text-lg">
-                            <i class="fa-solid fa-eye"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-serif text-lg font-bold text-forest-900">Visi Persatuan</h4>
-                            <p class="text-slate-600 text-sm mt-1 leading-relaxed">
-                                Menjadi pertubuhan alumni pendidik wanita yang unggul, berwibawa, dan berdaya saing dalam memartabatkan pendidikan serta kebajikan ahli di peringkat kebangsaan.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="bg-white rounded-2xl p-6 border border-gold-200 card-shadow flex gap-4">
-                        <div class="w-11 h-11 rounded-xl bg-forest-50 text-forest-800 flex items-center justify-center shrink-0 text-lg">
-                            <i class="fa-solid fa-bullseye"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-serif text-lg font-bold text-forest-900">Misi Persatuan</h4>
-                            <p class="text-slate-600 text-sm mt-1 leading-relaxed">
-                                Menghimpunkan seluruh lepasan MPPM merentasi generasi dan negeri melalui jaringan cawangan yang aktif, program pembangunan ilmu, serta khidmat bakti kemasyarakatan.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="bg-forest-800 text-white rounded-2xl p-6 border border-gold-500/40 shadow-lg">
-                        <h4 class="font-serif text-lg font-bold text-gold-300 mb-3 flex items-center gap-2">
-                            <i class="fa-solid fa-star text-gold-400"></i> Objektif Utama PGLMPPM
-                        </h4>
-                        <ul class="space-y-2.5 text-sm text-cream-100">
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-gold-400 mt-1 text-xs"></i>
-                                <span>Mengeratkan silaturahim dan semangat setiakawan sesama alumni MPPM sama ada yang masih berkhidmat mahupun yang telah bersara.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-gold-400 mt-1 text-xs"></i>
-                                <span>Menjaga kebajikan ahli serta menyantuni ahli yang uzur atau ditimpa musibah melalui jawatankuasa cawangan negeri.</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-check text-gold-400 mt-1 text-xs"></i>
-                                <span>Menyumbang kepakaran pendidikan, motivasi, dan bimbingan kepada generasi guru muda serta komuniti setempat.</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== BAHAGIAN 2: PROGRAM KEBANGSAAN PGLMPPM (TEMPLET MANUAL ADMIN) ==================== -->
-        <section id="program-kebangsaan" class="py-16 sm:py-20 bg-cream-100 border-y border-gold-200">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-forest-800 bg-forest-100 px-3.5 py-1.5 rounded-full">Takwim & Aktiviti Induk</span>
-                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest-950 mt-3">Program Kebangsaan PGLMPPM</h2>
-                        <p class="text-slate-600 mt-2 text-base max-w-2xl">
-                            Paparan rasmi program peringkat kebangsaan yang dikemaskini oleh Setiausaha Agung PGLMPPM.
-                        </p>
-                    </div>
-                    <button onclick="handleAdminButtonClick()" class="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-forest-50 text-forest-900 border border-gold-300 text-xs sm:text-sm font-semibold shadow-sm transition-colors">
-                        <i class="fa-solid fa-pen-to-square text-gold-600"></i>
-                        <span>Kemaskini Program (Admin)</span>
-                    </button>
-                </div>
-
-                <!-- Grid Kad Program Kebangsaan (Templet Kosong Secara Lalai atau Program Sebenar) -->
-                <div id="public-national-programs-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                    <!-- Dijana secara dinamik oleh JS -->
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== BAHAGIAN 3: HUBUNGI CAWANGAN / PENDAFTARAN AHLI BAHARU (DROPDOWN NEGERI) ==================== -->
-        <section id="daftar-ahli" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-gradient-to-br from-forest-900 via-forest-800 to-forest-950 rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-2xl border-2 border-gold-400/60">
-                <div class="max-w-3xl mx-auto text-center mb-10">
-                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/20 border border-gold-400/50 text-gold-300 text-xs font-bold uppercase tracking-wider">
-                        <i class="fa-solid fa-handshake-angle"></i> Keahlian Terbuka Seluruh Malaysia
+        <!-- Bar Penapis Peringkat & Negeri -->
+        <section class="bg-white rounded-3xl p-5 sm:p-6 border border-gold-300 card-shadow">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                <div class="space-y-3">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-forest-800 bg-forest-50 border border-forest-200 px-3 py-1 rounded-full">
+                        <i class="fa-solid fa-filter"></i> Penapis Laporan Aktiviti
                     </span>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-3">Hubungi Cawangan & Daftar Ahli Baharu</h2>
-                    <p class="text-cream-100/95 mt-3 text-base leading-relaxed">
-                        Sila pilih negeri lokasi anda <strong>bertugas atau kediaman</strong> melalui menu pilihan di bawah untuk berhubung terus dengan <strong>Pengerusi Cawangan</strong> atau <strong>Setiausaha Cawangan</strong> negeri bagi urusan pendaftaran ahli baharu.
-                    </p>
+
+                    <!-- Tab Peringkat -->
+                    <div class="flex flex-wrap gap-2" role="tablist" aria-label="Peringkat Laporan">
+                        <button type="button" data-level="Semua" onclick="setLevelFilter('Semua')" class="level-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-forest-800 text-gold-200 shadow-sm">
+                            Semua
+                        </button>
+                        <button type="button" data-level="Kebangsaan" onclick="setLevelFilter('Kebangsaan')" class="level-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-cream-100 text-forest-900 border border-gold-300 hover:bg-gold-100">
+                            Kebangsaan
+                        </button>
+                        <button type="button" data-level="Cawangan" onclick="setLevelFilter('Cawangan')" class="level-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-cream-100 text-forest-900 border border-gold-300 hover:bg-gold-100">
+                            Cawangan
+                        </button>
+                    </div>
                 </div>
 
-                <!-- Dropdown Pemilih 11 Negeri -->
-                <div class="max-w-xl mx-auto bg-white/10 backdrop-blur-md p-5 sm:p-6 rounded-2xl border border-white/25 mb-10 shadow-lg">
-                    <label for="state-selector" class="block text-xs sm:text-sm font-bold text-gold-300 uppercase tracking-wider mb-2.5">
-                        <i class="fa-solid fa-map-location-dot mr-1.5"></i> Pilih Negeri Bertugas / Kediaman Anda (11 Cawangan):
-                    </label>
-                    <div class="relative">
-                        <select id="state-selector" onchange="renderStateBranchContacts(this.value)" class="w-full appearance-none px-4 py-3.5 pr-10 rounded-xl bg-white text-forest-950 font-bold text-base border-2 border-gold-400 focus:outline-none focus:ring-4 focus:ring-gold-400/30 cursor-pointer">
-                            <option value="JOHOR">1. JOHOR</option>
-                            <option value="KEDAH">2. KEDAH</option>
-                            <option value="KELANTAN">3. KELANTAN</option>
-                            <option value="MELAKA" selected>4. MELAKA</option>
-                            <option value="NEGERI SEMBILAN">5. NEGERI SEMBILAN</option>
-                            <option value="PAHANG">6. PAHANG</option>
-                            <option value="PERAK">7. PERAK</option>
-                            <option value="PERLIS">8. PERLIS</option>
-                            <option value="SELANGOR">9. SELANGOR</option>
-                            <option value="TERENGGANU">10. TERENGGANU</option>
-                            <option value="WILAYAH PERSEKUTUAN KUALA LUMPUR">11. WILAYAH PERSEKUTUAN KUALA LUMPUR</option>
+                <!-- Dropdown 11 Negeri & Carian -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:w-[480px]">
+                    <div>
+                        <label for="filter-negeri" class="block text-xs font-bold uppercase text-forest-900 mb-1">Negeri (11 Cawangan)</label>
+                        <select id="filter-negeri" onchange="renderReportsGrid()" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border-2 border-gold-300 text-forest-950 font-semibold text-sm focus:border-forest-800 focus:outline-none">
+                            <option value="Semua">Semua Negeri</option>
                         </select>
-                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-forest-900">
-                            <i class="fa-solid fa-chevron-down"></i>
-                        </div>
                     </div>
-                </div>
-
-                <!-- Paparan HANYA Pengerusi Cawangan & Setiausaha Cawangan Negeri Terpilih -->
-                <div>
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5 px-1">
-                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-gold-300">
-                            Cawangan Negeri: <span id="selected-state-heading" class="text-white underline decoration-gold-400 underline-offset-4">MELAKA</span>
-                        </h3>
-                        <span class="text-xs text-cream-200 bg-white/10 px-3 py-1 rounded-full">Pengerusi & Setiausaha Cawangan Rasmi</span>
-                    </div>
-
-                    <div id="state-contacts-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <!-- 2 Kad Sahaja: Pengerusi Cawangan & Setiausaha Cawangan -->
+                    <div>
+                        <label for="filter-search" class="block text-xs font-bold uppercase text-forest-900 mb-1">Cari Program / Lokasi</label>
+                        <input type="text" id="filter-search" oninput="renderReportsGrid()" placeholder="Taip kata kunci..." class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border-2 border-gold-300 text-forest-950 text-sm focus:border-forest-800 focus:outline-none">
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ==================== BAHAGIAN 4: CARTA ORGANISASI JAWATANKUASA KEBANGSAAN 2026–2028 ==================== -->
-        <section id="carta-organisasi" class="py-16 sm:py-24 bg-white border-t border-gold-200">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-3xl mx-auto mb-14">
-                    <span class="text-xs font-bold uppercase tracking-widest text-gold-700 bg-gold-100 px-3.5 py-1.5 rounded-full">Struktur Kepimpinan Sesi 2026–2028</span>
-                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest-900 mt-3">Carta Organisasi Jawatankuasa Kebangsaan PGLMPPM</h2>
-                    <p class="text-slate-600 mt-3 text-base">
-                        Hierarki kepimpinan induk Persatuan Guru Lepasan Maktab Perguruan Perempuan Melayu Melaka bagi penggal 2026–2028.
-                    </p>
+        <!-- Pratonton Templet Rasmi (5 Medan + 4 Gambar) -->
+        <section aria-label="Templet Laporan Aktiviti">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <div>
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-forest-950">Templet Format Laporan Aktiviti</h2>
+                    <p class="text-xs sm:text-sm text-slate-600">Format seragam untuk Kebangsaan & Cawangan: 5 medan utama + 4 slot gambar (Grid 2×2) + cetakan PDF 1 muka surat.</p>
+                </div>
+                <button type="button" onclick="toggleTemplatePreview()" id="btn-toggle-template" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-white hover:bg-cream-100 text-forest-900 border border-gold-300 text-xs font-bold">
+                    <i class="fa-regular fa-eye mr-1"></i>Sembunyi / Papar Templet
+                </button>
+            </div>
+
+            <div id="template-preview-box" class="bg-white rounded-3xl p-5 sm:p-7 border-2 border-dashed border-gold-400 card-shadow">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gold-200 mb-4">
+                    <span class="px-3 py-1 rounded-full bg-forest-800 text-gold-300 text-xs font-bold uppercase">
+                        Templet Kosong Sedia Diisi
+                    </span>
+                    <span class="text-xs font-semibold text-slate-500">Saiz Output: 1 Muka Surat A4 (PDF)</span>
                 </div>
 
-                <!-- Struktur Hierarki Carta Organisasi -->
-                <div class="space-y-2">
-                    <!-- Peringkat 1: YANG DIPERTUA -->
-                    <div class="flex justify-center">
-                        <div class="w-full max-w-md bg-gradient-to-br from-forest-800 to-forest-950 text-white rounded-2xl p-6 border-2 border-gold-400 shadow-xl text-center">
-                            <span class="inline-block px-3 py-1 rounded-full bg-gold-500/20 border border-gold-400/50 text-gold-300 text-xs font-extrabold uppercase tracking-wider mb-2">
-                                Peringkat Tertinggi • Yang Dipertua
-                            </span>
-                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-white">Dr. Hjh Zainun binti Ishak</h3>
-                            <p class="text-xs font-semibold text-gold-300 mt-1">YANG DIPERTUA PGLMPPM</p>
-                        </div>
+                <h3 class="font-serif text-lg sm:text-xl font-bold text-forest-900/80 italic mb-3">
+                    1. Nama Program: [Masukkan Nama Program / Aktiviti]
+                </h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3.5 rounded-2xl bg-cream-50 border border-gold-200 text-xs sm:text-sm mb-4">
+                    <div><strong class="text-forest-900">2. Tarikh:</strong> [DD Bulan YYYY]</div>
+                    <div><strong class="text-forest-900">3. Lokasi:</strong> [Tempat / Negeri]</div>
+                    <div><strong class="text-forest-900">Peringkat:</strong> [Kebangsaan / Cawangan]</div>
+                </div>
+
+                <p class="text-sm text-slate-500 mb-4">
+                    <strong class="text-forest-900">4. Keterangan:</strong> [Ringkasan pelaksanaan aktiviti, kehadiran ahli, pengisian dan hasil laporan.]
+                </p>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                    <div class="h-28 rounded-xl bg-cream-100 border border-dashed border-gold-400 flex flex-col items-center justify-center text-slate-500 text-xs font-bold">
+                        <i class="fa-regular fa-image text-lg text-gold-600 mb-1"></i>Gambar 1
                     </div>
-
-                    <div class="org-connector-v"></div>
-
-                    <!-- Peringkat 2: NAIB YANG DIPERTUA I & NAIB YANG DIPERTUA II -->
-                    <div class="max-w-4xl mx-auto">
-                        <div class="hidden md:block h-0.5 bg-gold-400 w-1/2 mx-auto"></div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-0 md:pt-7">
-                            <!-- Naib YDP I -->
-                            <div class="org-branch-line bg-cream-50 rounded-2xl p-5 sm:p-6 border-2 border-forest-700/30 hover:border-gold-500 shadow-md text-center transition-colors">
-                                <span class="inline-block px-3 py-0.5 rounded-full bg-forest-800 text-gold-300 text-[11px] font-extrabold uppercase tracking-wide mb-2">
-                                    Naib Yang Dipertua I
-                                </span>
-                                <h4 class="font-serif text-lg font-bold text-forest-950">Dr. Hjh Norida binti Berhan</h4>
-                                <p class="text-xs text-slate-600 font-medium mt-1">PGLMPPM Sesi 2026–2028</p>
-                            </div>
-
-                            <!-- Naib YDP II -->
-                            <div class="org-branch-line bg-cream-50 rounded-2xl p-5 sm:p-6 border-2 border-forest-700/30 hover:border-gold-500 shadow-md text-center transition-colors">
-                                <span class="inline-block px-3 py-0.5 rounded-full bg-forest-800 text-gold-300 text-[11px] font-extrabold uppercase tracking-wide mb-2">
-                                    Naib Yang Dipertua II
-                                </span>
-                                <h4 class="font-serif text-lg font-bold text-forest-950">Puan Zaimawati binti Abdul Kadir</h4>
-                                <p class="text-xs text-slate-600 font-medium mt-1">PGLMPPM Sesi 2026–2028</p>
-                            </div>
-                        </div>
+                    <div class="h-28 rounded-xl bg-cream-100 border border-dashed border-gold-400 flex flex-col items-center justify-center text-slate-500 text-xs font-bold">
+                        <i class="fa-regular fa-image text-lg text-gold-600 mb-1"></i>Gambar 2
                     </div>
-
-                    <div class="org-connector-v"></div>
-
-                    <!-- Peringkat 3: SEKRETARIAT, KEWANGAN & PERHUBUNGAN -->
-                    <div class="bg-cream-100/80 rounded-3xl p-5 sm:p-7 border border-gold-300">
-                        <div class="text-center mb-5">
-                            <span class="inline-block px-3.5 py-1 rounded-full bg-gold-500 text-forest-950 text-xs font-extrabold uppercase tracking-wider">
-                                Sekretariat, Kewangan & Perhubungan
-                            </span>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                            <!-- Setiausaha Agung -->
-                            <div class="bg-white rounded-2xl p-5 border-2 border-gold-400 shadow-sm text-center flex flex-col justify-between">
-                                <div>
-                                    <span class="inline-block px-2.5 py-0.5 rounded-md bg-forest-800 text-gold-300 text-[11px] font-extrabold uppercase mb-2">
-                                        Setiausaha Agung
-                                    </span>
-                                    <h4 class="font-serif text-base font-bold text-forest-950 leading-snug">Puan Marziyana binti Awang</h4>
-                                </div>
-                                <p class="text-[11px] font-semibold text-gold-700 mt-3 pt-2 border-t border-gold-100">Sekretariat Induk</p>
-                            </div>
-
-                            <!-- Penolong Setiausaha Agung -->
-                            <div class="bg-white rounded-2xl p-5 border border-gold-300 shadow-sm text-center flex flex-col justify-between">
-                                <div>
-                                    <span class="inline-block px-2.5 py-0.5 rounded-md bg-forest-100 text-forest-900 text-[11px] font-extrabold uppercase mb-2">
-                                        Penolong Setiausaha Agung
-                                    </span>
-                                    <h4 class="font-serif text-base font-bold text-forest-950 leading-snug">Dr. Zaiton binti Sharif</h4>
-                                </div>
-                                <p class="text-[11px] font-semibold text-slate-500 mt-3 pt-2 border-t border-gold-100">Sekretariat Induk</p>
-                            </div>
-
-                            <!-- Bendahari Agung -->
-                            <div class="bg-white rounded-2xl p-5 border border-gold-300 shadow-sm text-center flex flex-col justify-between">
-                                <div>
-                                    <span class="inline-block px-2.5 py-0.5 rounded-md bg-forest-100 text-forest-900 text-[11px] font-extrabold uppercase mb-2">
-                                        Bendahari Agung
-                                    </span>
-                                    <h4 class="font-serif text-base font-bold text-forest-950 leading-snug">Puan Hjh Anisah binti Alias</h4>
-                                </div>
-                                <p class="text-[11px] font-semibold text-slate-500 mt-3 pt-2 border-t border-gold-100">Kewangan Persatuan</p>
-                            </div>
-
-                            <!-- Pegawai Perhubungan -->
-                            <div class="bg-white rounded-2xl p-5 border border-gold-300 shadow-sm text-center flex flex-col justify-between">
-                                <div>
-                                    <span class="inline-block px-2.5 py-0.5 rounded-md bg-forest-100 text-forest-900 text-[11px] font-extrabold uppercase mb-2">
-                                        Pegawai Perhubungan
-                                    </span>
-                                    <h4 class="font-serif text-base font-bold text-forest-950 leading-snug">Puan Hjh Fadzilah binti Mohd Fadzil</h4>
-                                </div>
-                                <p class="text-[11px] font-semibold text-slate-500 mt-3 pt-2 border-t border-gold-100">Jaringan & Perhubungan</p>
-                            </div>
-                        </div>
+                    <div class="h-28 rounded-xl bg-cream-100 border border-dashed border-gold-400 flex flex-col items-center justify-center text-slate-500 text-xs font-bold">
+                        <i class="fa-regular fa-image text-lg text-gold-600 mb-1"></i>Gambar 3
                     </div>
-
-                    <div class="org-connector-v"></div>
-
-                    <!-- Peringkat 4: 17 AHLI JAWATANKUASA KEBANGSAAN -->
-                    <div class="bg-cream-50 rounded-3xl p-5 sm:p-8 border-2 border-gold-300 shadow-sm">
-                        <div class="text-center mb-6">
-                            <span class="inline-block px-4 py-1 rounded-full bg-forest-800 text-gold-300 text-xs font-extrabold uppercase tracking-wider">
-                                Ahli Jawatankuasa Kebangsaan (17 Orang AJK)
-                            </span>
-                            <p class="text-xs sm:text-sm text-slate-600 mt-2">Barisan Ahli Jawatankuasa Induk PGLMPPM Sesi 2026–2028</p>
-                        </div>
-
-                        <div id="ajk-17-chart-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                            <!-- Dijana secara dinamik oleh JS (17 orang AJK) -->
-                        </div>
+                    <div class="h-28 rounded-xl bg-cream-100 border border-dashed border-gold-400 flex flex-col items-center justify-center text-slate-500 text-xs font-bold">
+                        <i class="fa-regular fa-image text-lg text-gold-600 mb-1"></i>Gambar 4
                     </div>
                 </div>
             </div>
+        </section>
+
+        <!-- Senarai Laporan Aktiviti Disiarkan -->
+        <section aria-label="Senarai Laporan Aktiviti">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                <div>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-950">Arkib Laporan Aktiviti</h2>
+                    <p id="reports-summary-text" class="text-xs sm:text-sm text-slate-600 mt-0.5">Memaparkan semua laporan aktiviti yang direkodkan.</p>
+                </div>
+            </div>
+
+            <div id="reports-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-7"></div>
         </section>
     </main>
 
-    <!-- ==================== FOOTER RASMI ==================== -->
-    <footer class="bg-forest-950 text-cream-200 border-t-4 border-gold-500">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-white/10">
-                <div>
-                    <div class="flex items-center gap-3 mb-3">
-                        <div class="w-10 h-10 rounded-xl bg-forest-800 border border-gold-400 flex items-center justify-center text-gold-300">
-                            <i class="fa-solid fa-book-open"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-serif font-bold text-lg text-white">PGLMPPM</h3>
-                            <p class="text-xs text-gold-300">Sesi 2026–2028</p>
-                        </div>
-                    </div>
-                    <p class="text-sm text-cream-200/80 leading-relaxed">
-                        Persatuan Guru Lepasan Maktab Perguruan Perempuan Melayu Melaka. Wadah rasmi penyatuan alumni pendidik wanita dari Durian Daun, Melaka.
-                    </p>
-                </div>
-
-                <div>
-                    <h4 class="font-serif font-bold text-white text-base mb-3">Pautan Pantas</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="#utama" class="hover:text-gold-300 transition-colors">Pengenalan & Sejarah MPPM</a></li>
-                        <li><a href="#program-kebangsaan" class="hover:text-gold-300 transition-colors">Program Kebangsaan PGLMPPM</a></li>
-                        <li><a href="#daftar-ahli" class="hover:text-gold-300 transition-colors">Hubungi Cawangan & Daftar Ahli</a></li>
-                        <li><a href="#carta-organisasi" class="hover:text-gold-300 transition-colors">Carta Organisasi Kebangsaan 2026–2028</a></li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h4 class="font-serif font-bold text-white text-base mb-3">Urusetia Kebangsaan</h4>
-                    <p class="text-sm font-semibold text-gold-300">Puan Marziyana binti Awang</p>
-                    <p class="text-xs text-cream-200/80 mb-3">Setiausaha Agung PGLMPPM (2026–2028)</p>
-                    <a href="https://wa.me/60196465550?text=Assalamualaikum%20Puan%20Marziyana%2C%20Setiausaha%20Agung%20PGLMPPM.%20Saya%20ingin%20bertanya%20mengenai%20persatuan." target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors">
-                        <i class="fa-brands fa-whatsapp text-base"></i> Hubungi Urusetia (019-6465550)
-                    </a>
-                </div>
-            </div>
-
-            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-cream-200/60 gap-2">
-                <p>&copy; 2026–2028 Persatuan Guru Lepasan Maktab Perguruan Perempuan Melayu Melaka (PGLMPPM). Hak Cipta Terpelihara.</p>
-                <button onclick="handleAdminButtonClick()" class="text-gold-300/80 hover:text-gold-300 underline font-semibold">Akses Admin (Setiausaha Agung)</button>
-            </div>
+    <!-- Footer Ringkas -->
+    <footer class="bg-forest-950 text-cream-200 border-t-4 border-gold-500 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+            <p class="font-medium">
+                PGLMPPM Sesi 2026–2028 • Portal Laporan Aktiviti Kebangsaan & Cawangan
+            </p>
+            <p class="text-gold-300">
+                Urusetia Agung: Puan Marziyana binti Awang (019-6465550)
+            </p>
         </div>
     </footer>
 
-    <!-- ==================== MODAL LOG MASUK ADMIN ==================== -->
-    <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 border-2 border-gold-400 shadow-2xl relative">
-            <button onclick="closeAdminModal()" aria-label="Tutup" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
+    <!-- ==================== MODAL LOG MASUK PERANAN ==================== -->
+    <div id="role-login-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 border-2 border-gold-400 shadow-2xl relative">
+            <button type="button" onclick="closeRoleLoginModal()" aria-label="Tutup" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
                 <i class="fa-solid fa-xmark"></i>
             </button>
 
-            <div class="w-14 h-14 rounded-2xl bg-forest-800 text-gold-300 flex items-center justify-center text-2xl mb-4 border-2 border-gold-400">
-                <i class="fa-solid fa-user-shield"></i>
+            <div id="login-modal-icon" class="w-12 h-12 rounded-2xl bg-forest-800 text-gold-300 flex items-center justify-center text-xl mb-3 border border-gold-400">
+                <i class="fa-solid fa-shield-halved"></i>
             </div>
 
-            <h3 class="font-serif text-2xl font-bold text-forest-950">Akses Pentadbir Persatuan</h3>
-            <p class="text-sm text-slate-600 mt-1">
-                Pentadbir Rasmi: <strong>Puan Marziyana binti Awang</strong><br>
-                <span class="text-xs text-forest-700 font-semibold">Setiausaha Agung PGLMPPM (019-6465550)</span>
-            </p>
+            <h3 id="login-modal-title" class="font-serif text-2xl font-bold text-forest-950">Log Masuk</h3>
+            <p id="login-modal-desc" class="text-xs sm:text-sm text-slate-600 mt-1"></p>
 
-            <!-- Kotak Panduan Kod Laluan Lalai -->
-            <div class="mt-4 p-3.5 rounded-xl bg-gold-50 border border-gold-300 text-xs text-forest-900">
-                <p class="font-bold flex items-center gap-1.5 text-gold-800">
-                    <i class="fa-solid fa-key"></i> Panduan Log Masuk Admin:
-                </p>
-                <p class="mt-1">Sila masukkan PIN lalai <code class="font-mono font-bold bg-white px-1.5 py-0.5 rounded border">2026</code> atau No. Telefon Setiausaha Agung <code class="font-mono font-bold bg-white px-1.5 py-0.5 rounded border">0196465550</code>.</p>
-            </div>
+            <form onsubmit="submitRoleLogin(event)" class="mt-4 space-y-4">
+                <input type="hidden" id="login-role-type" value="admin">
 
-            <form onsubmit="verifyAdminLogin(event)" class="mt-5 space-y-4">
-                <div>
-                    <label for="admin-passcode-input" class="block text-xs font-bold uppercase text-slate-700 mb-1.5">Kod PIN atau No. Telefon Admin</label>
-                    <input type="password" id="admin-passcode-input" required placeholder="Masukkan 2026 atau 0196465550" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-forest-800 focus:outline-none text-base">
+                <div id="login-state-wrap" class="hidden">
+                    <label for="login-negeri" class="block text-xs font-bold uppercase text-slate-700 mb-1">Pilih Negeri Cawangan</label>
+                    <select id="login-negeri" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-300 focus:border-forest-800 focus:outline-none text-sm font-semibold"></select>
                 </div>
-                <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-forest-800 hover:bg-forest-900 text-white font-bold text-sm shadow-lg transition-all">
-                    <i class="fa-solid fa-unlock-keyhole mr-1.5 text-gold-300"></i>Log Masuk ke Panel Admin
+
+                <div>
+                    <label for="login-pin" class="block text-xs font-bold uppercase text-slate-700 mb-1">Kod Akses / PIN</label>
+                    <input type="password" id="login-pin" required placeholder="Masukkan PIN akses" class="w-full px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-forest-800 focus:outline-none text-sm">
+                </div>
+
+                <div id="login-hint-box" class="p-3 rounded-xl bg-gold-50 border border-gold-300 text-xs text-forest-950"></div>
+
+                <button type="submit" class="w-full py-3 rounded-xl bg-forest-800 hover:bg-forest-900 text-white font-bold text-sm shadow">
+                    <i class="fa-solid fa-unlock-keyhole mr-1.5 text-gold-300"></i>Sahkan & Masuk
                 </button>
             </form>
         </div>
     </div>
 
-    <!-- ==================== MODAL PAPARAN PENUH GAMBAR PROGRAM ==================== -->
-    <div id="image-lightbox-modal" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="relative max-w-4xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
-            <button onclick="closeLightbox()" class="self-end mb-2 px-4 py-1.5 rounded-full bg-white/20 hover:bg-white/30 text-white text-sm font-semibold">
-                <i class="fa-solid fa-xmark mr-1"></i> Tutup Gambar
-            </button>
-            <img id="lightbox-img" src="" alt="Paparan Penuh Gambar Program" class="max-h-[80vh] w-auto rounded-2xl border-2 border-gold-400 shadow-2xl object-contain bg-slate-900">
-            <p id="lightbox-caption" class="text-gold-200 text-sm font-semibold mt-3 text-center"></p>
+    <!-- ==================== MODAL PRATONTON CETAK / PDF (1 MUKA SURAT A4) ==================== -->
+    <div id="pdf-preview-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-4xl w-full p-4 sm:p-6 border-2 border-gold-400 shadow-2xl my-auto">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 mb-4">
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-forest-950">Pratonton Laporan PDF (1 Muka Surat A4)</h3>
+                    <p class="text-xs text-slate-500">Pilih <strong>"Save as PDF"</strong> pada tetingkap cetak pelayar untuk memuat turun laporan 1 muka surat.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="triggerDirectOnePagePrint()" class="px-4 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-900 text-gold-200 text-xs sm:text-sm font-bold shadow">
+                        <i class="fa-solid fa-file-pdf mr-1.5 text-gold-400"></i>Cetak / Muat Turun PDF
+                    </button>
+                    <button type="button" onclick="closePdfPreviewModal()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+
+            <div id="pdf-modal-sheet-host" class="bg-slate-100 p-3 sm:p-5 rounded-2xl max-h-[72vh] overflow-y-auto flex justify-center"></div>
         </div>
     </div>
 
-    <!-- ==================== SKRIP APLIKASI (LOCALSTORAGE + DATA RASMI 2026-2028) ==================== -->
-    <script>
-        // =========================================================================
-        // 1. DATA TEPAT 11 CAWANGAN NEGERI (PENGERUSI & SETIAUSAHA CAWANGAN SAHAJA)
-        // =========================================================================
-        const DEFAULT_BRANCH_CONTACTS = {
-            "JOHOR": {
-                chairName: "PUAN HJH BIBI SAKINAH BINTI HARON KHAN",
-                chairPhone: "019-7599969",
-                secName: "PUAN NORLIZAH BINTI MOHD NOOR",
-                secPhone: "011-10957271"
-            },
-            "KEDAH": {
-                chairName: "PUAN HJH ROSMAH BINTI MUSTAFFA",
-                chairPhone: "013-4373180",
-                secName: "PUAN HANITA BINTI MAT HASHIM",
-                secPhone: "019-4727246"
-            },
-            "KELANTAN": {
-                chairName: "PUAN HJH HASNAH BINTI MOHAMED",
-                chairPhone: "012-9842626",
-                secName: "PUAN HJH SITI KHATIJAH BINTI YAHYA",
-                secPhone: "012-9565866"
-            },
-            "MELAKA": {
-                chairName: "Dr. HJH NORIDA BINTI BERHAN",
-                chairPhone: "012-6730464",
-                secName: "PUAN ZAIMAWATI BINTI ABDUL KADIR",
-                secPhone: "012-7537989"
-            },
-            "NEGERI SEMBILAN": {
-                chairName: "PUAN HJH NORAFIDAH BINTI OTHMAN",
-                chairPhone: "019-7131959",
-                secName: "PUAN AINUN NOR BINTI JANTAN",
-                secPhone: "016-9810049"
-            },
-            "PAHANG": {
-                chairName: "PUAN MARZIYANA BINTI AWANG",
-                chairPhone: "019-6465550",
-                secName: "PUAN HJH SAHARA BINTI JAMALUDIN",
-                secPhone: "014-6391073"
-            },
-            "PERAK": {
-                chairName: "PUAN AKLIMAH BINTI ABDULLASSAN",
-                chairPhone: "012-5860995",
-                secName: "PUAN HJH FADZILAH BINTI MOHD FADZIL",
-                secPhone: "013-5204220"
-            },
-            "PERLIS": {
-                chairName: "PUAN HJH SOM BINTI ABAS",
-                chairPhone: "019-5727445",
-                secName: "PUAN NORAINI BINTI ISHAK",
-                secPhone: "019-5759768"
-            },
-            "SELANGOR": {
-                chairName: "Dr. ZAITON BINTI SHARIF",
-                chairPhone: "019-3528377",
-                secName: "PUAN SUZANA PUTRI BINTI MOHD KASSIM",
-                secPhone: "019-3496216"
-            },
-            "TERENGGANU": {
-                chairName: "PUAN HJH FATIMAH BINTI IBRAHIM",
-                chairPhone: "012-9210880",
-                secName: "PUAN FATIMAH HANIS BINTI ALIAS",
-                secPhone: "019-9890594"
-            },
-            "WILAYAH PERSEKUTUAN KUALA LUMPUR": {
-                chairName: "PUAN HJH NOORHAYATI BINTI ABDUL SAMAD",
-                chairPhone: "013-3508787",
-                secName: "PUAN ZARINA MIZAM BINTI MOHD ISMAIL",
-                secPhone: "012-9777642"
-            }
-        };
+    <!-- ==================== MODAL LIGHTBOX GAMBAR ==================== -->
+    <div id="lightbox-modal" onclick="closeLightbox()" class="hidden fixed inset-0 z-[105] bg-slate-950/90 flex items-center justify-center p-4">
+        <div class="max-w-4xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+            <button type="button" onclick="closeLightbox()" class="self-end mb-2 px-4 py-1.5 rounded-full bg-white/20 hover:bg-white/30 text-white text-xs font-semibold">
+                <i class="fa-solid fa-xmark mr-1"></i>Tutup
+            </button>
+            <img id="lightbox-img" src="" alt="Gambar Laporan" class="max-h-[82vh] w-auto rounded-2xl border-2 border-gold-400 object-contain bg-slate-900">
+            <p id="lightbox-caption" class="text-gold-200 text-xs sm:text-sm font-semibold mt-2.5 text-center"></p>
+        </div>
+    </div>
 
-        // =========================================================================
-        // 2. SENARAI TEPAT 17 ORANG AHLI JAWATANKUASA KEBANGSAAN (2026–2028)
-        // =========================================================================
-        const AJK_KEBANGSAAN_17 = [
-            "Puan Aklimah binti Abdullassan",
-            "Puan Suzana Putri binti Mohd Kassim",
-            "Puan Hjh Rosmah binti Mustaffa",
-            "Puan Hanita binti Mat Hashim",
-            "Puan Hjh Sahara binti Jamaludin",
-            "Puan Hjh Fatimah binti Ibrahim",
-            "Puan Fatimah Hanis binti Alias",
-            "Puan Hjh Hasnah binti Mohamed",
-            "Puan Hjh Siti Khatijah binti Yahya",
-            "Puan Hjh Norafidah binti Othman",
-            "Puan Ainun Nor binti Jantan",
-            "Puan Hjh Som binti Abas",
-            "Puan Noraini binti Ishak",
-            "Puan Hjh Bibi Sakinah binti Haron Khan",
-            "Puan Norlizah binti Mohd Noor",
-            "Puan Hjh Noorhayati binti Abdul Samad",
-            "Puan Zarina Mizam binti Mohd Ismail"
+    <!-- BEKAS CETAK KHAS @media print (1 MUKA SURAT A4) -->
+    <div id="print-sheet-container" aria-hidden="true"></div>
+
+    <script>
+        const NEGERI_11 = [
+            "Johor",
+            "Kedah",
+            "Kelantan",
+            "Melaka",
+            "Negeri Sembilan",
+            "Pahang",
+            "Perak",
+            "Perlis",
+            "Selangor",
+            "Terengganu",
+            "WP Kuala Lumpur"
         ];
 
-        // Kunci Penyimpanan LocalStorage
+        const DEFAULT_STATE_PINS = {
+            "Johor": "1101",
+            "Kedah": "1102",
+            "Kelantan": "1103",
+            "Melaka": "1104",
+            "Negeri Sembilan": "1105",
+            "Pahang": "1106",
+            "Perak": "1107",
+            "Perlis": "1108",
+            "Selangor": "1109",
+            "Terengganu": "1110",
+            "WP Kuala Lumpur": "1111"
+        };
+
         const STORAGE_KEYS = {
-            PROGRAMS: 'pglmppm_2026_national_programs',
-            BRANCHES: 'pglmppm_2026_branch_contacts',
-            ADMIN_PIN: 'pglmppm_2026_admin_pin'
+            REPORTS: 'pglmppm_laporan_2026_v1',
+            STATE_PINS: 'pglmppm_state_pins_2026_v1',
+            ADMIN_PIN: 'pglmppm_admin_pin_2026_v1'
         };
 
-        // State Aplikasi
-        let appState = {
-            programs: [],
-            branches: {},
+        const state = {
+            reports: [],
+            statePins: {},
             adminPin: '2026',
-            isAdmin: false,
-            tempImg1: '',
-            tempImg2: ''
+            filterLevel: 'Semua',
+            role: null, // null | 'admin' | 'cawangan'
+            sessionState: null,
+            tempPhotos: ['', '', '', ''],
+            activePrintReportId: null
         };
 
-        // =========================================================================
-        // 3. MUAT & SIMPAN DATA LOCALSTORAGE
-        // =========================================================================
-        function loadFromStorage() {
+        // ==================== PENYIMPANAN LOKAL ====================
+        function loadStorage() {
             try {
-                const savedPrograms = localStorage.getItem(STORAGE_KEYS.PROGRAMS);
-                appState.programs = savedPrograms ? JSON.parse(savedPrograms) : [];
+                const rawReports = localStorage.getItem(STORAGE_KEYS.REPORTS);
+                if (rawReports) {
+                    state.reports = JSON.parse(rawReports);
+                } else {
+                    state.reports = [
+                        {
+                            id: 'rep_sample_1',
+                            peringkat: 'Kebangsaan',
+                            negeri: 'Melaka',
+                            nama: 'Mesyuarat Agung & Perhimpunan Alumni PGLMPPM 2026',
+                            tarikh: '14 November 2026',
+                            lokasi: 'IPG Kampus Perempuan Melayu, Durian Daun, Melaka',
+                            keterangan: 'Perhimpunan tahunan jawatankuasa kebangsaan dan wakil 11 cawangan bagi membentangkan takwim 2026–2028, laporan kewangan serta perancangan kebajikan ahli.',
+                            photos: ['', '', '', ''],
+                            updatedAt: '2026-11-14'
+                        },
+                        {
+                            id: 'rep_sample_2',
+                            peringkat: 'Cawangan',
+                            negeri: 'Pahang',
+                            nama: 'Ziarah Kasih & Sumbangan Alumni Cawangan Pahang',
+                            tarikh: '5 Disember 2026',
+                            lokasi: 'Kuantan, Pahang',
+                            keterangan: 'Lawatan kebajikan Setiausaha dan AJK Cawangan Pahang menyantuni ahli veteran MPPM serta sesi pendaftaran ahli baharu di daerah Kuantan.',
+                            photos: ['', '', '', ''],
+                            updatedAt: '2026-12-05'
+                        }
+                    ];
+                    saveReports();
+                }
 
-                const savedBranches = localStorage.getItem(STORAGE_KEYS.BRANCHES);
-                appState.branches = savedBranches ? JSON.parse(savedBranches) : JSON.parse(JSON.stringify(DEFAULT_BRANCH_CONTACTS));
+                const rawPins = localStorage.getItem(STORAGE_KEYS.STATE_PINS);
+                state.statePins = rawPins ? JSON.parse(rawPins) : { ...DEFAULT_STATE_PINS };
 
-                const savedPin = localStorage.getItem(STORAGE_KEYS.ADMIN_PIN);
-                if (savedPin) appState.adminPin = savedPin;
-            } catch (e) {
-                console.error("Ralat memuatkan data localStorage:", e);
-                appState.programs = [];
-                appState.branches = JSON.parse(JSON.stringify(DEFAULT_BRANCH_CONTACTS));
+                const rawAdminPin = localStorage.getItem(STORAGE_KEYS.ADMIN_PIN);
+                if (rawAdminPin) state.adminPin = rawAdminPin;
+            } catch (err) {
+                console.error(err);
+                state.reports = [];
+                state.statePins = { ...DEFAULT_STATE_PINS };
             }
         }
 
-        function saveProgramsToStorage() {
+        function saveReports() {
             try {
-                localStorage.setItem(STORAGE_KEYS.PROGRAMS, JSON.stringify(appState.programs));
+                localStorage.setItem(STORAGE_KEYS.REPORTS, JSON.stringify(state.reports));
             } catch (e) {
-                showToast("Amaran: Ruang storan pelayar penuh. Gunakan gambar bersaiz lebih kecil atau URL gambar.", "error");
+                showToast('Storan pelayar penuh. Kurangkan saiz gambar atau guna URL.', 'error');
             }
         }
 
-        function saveBranchesToStorage() {
-            localStorage.setItem(STORAGE_KEYS.BRANCHES, JSON.stringify(appState.branches));
+        function saveStatePins() {
+            localStorage.setItem(STORAGE_KEYS.STATE_PINS, JSON.stringify(state.statePins));
         }
 
-        // =========================================================================
-        // 4. FUNGSI PEMBANTU WHATSAPP, TELEFON, SALIN & TOAST
-        // =========================================================================
-        function buildWhatsAppUrl(phone, message) {
-            let digits = (phone || '').replace(/[^0-9]/g, '');
-            if (digits.startsWith('0')) {
-                digits = '6' + digits;
-            } else if (!digits.startsWith('60') && digits.length > 0) {
-                digits = '60' + digits;
-            }
-            return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
-        }
-
-        function buildTelUrl(phone) {
-            let digits = (phone || '').replace(/[^0-9]/g, '');
-            if (digits.startsWith('0')) {
-                digits = '+6' + digits;
-            } else if (!digits.startsWith('60')) {
-                digits = '+60' + digits;
-            } else {
-                digits = '+' + digits;
-            }
-            return `tel:${digits}`;
-        }
-
-        function copyPhoneNumber(phone, label) {
-            const tempInput = document.createElement('input');
-            tempInput.value = phone;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-            showToast(`No. Telefon ${label} (${phone}) telah disalin!`);
-        }
-
-        function showToast(message, type = 'success') {
+        function showToast(msg, type = 'success') {
             const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            const bgClass = type === 'error' ? 'bg-rose-700 border-rose-400' : 'bg-forest-900 border-gold-400';
-            const iconClass = type === 'error' ? 'fa-circle-exclamation text-rose-200' : 'fa-circle-check text-gold-300';
+            const el = document.createElement('div');
+            const cls = type === 'error'
+                ? 'bg-rose-700 border-rose-400'
+                : 'bg-forest-900 border-gold-400';
+            const icon = type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-check';
+            el.className = `${cls} text-white px-4 py-3 rounded-2xl border shadow-xl flex items-center gap-2.5 text-xs sm:text-sm font-semibold pointer-events-auto`;
+            el.innerHTML = `<i class="fa-solid ${icon} text-gold-300 text-base"></i><span>${escapeHtml(msg)}</span>`;
+            container.appendChild(el);
+            setTimeout(() => el.remove(), 3400);
+        }
 
-            toast.className = `${bgClass} text-white px-4 py-3.5 rounded-2xl border shadow-xl flex items-center gap-3 text-sm font-medium pointer-events-auto transition-all duration-300 transform translate-y-2 opacity-0`;
-            toast.innerHTML = `
-                <i class="fa-solid ${iconClass} text-lg shrink-0"></i>
-                <span class="flex-1">${message}</span>
-            `;
-            container.appendChild(toast);
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
 
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-2', 'opacity-0');
+        // ==================== DROPDOWN & PENAPIS ====================
+        function populateStateDropdowns() {
+            const filterSel = document.getElementById('filter-negeri');
+            const formSel = document.getElementById('rep-negeri');
+            const loginSel = document.getElementById('login-negeri');
+
+            const optionsHtml = NEGERI_11.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+            filterSel.innerHTML = `<option value="Semua">Semua Negeri</option>` + optionsHtml;
+            formSel.innerHTML = optionsHtml;
+            loginSel.innerHTML = optionsHtml;
+        }
+
+        function setLevelFilter(level) {
+            state.filterLevel = level;
+            document.querySelectorAll('.level-filter-btn').forEach(btn => {
+                const active = btn.dataset.level === level;
+                btn.className = active
+                    ? 'level-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-forest-800 text-gold-200 shadow-sm'
+                    : 'level-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-cream-100 text-forest-900 border border-gold-300 hover:bg-gold-100';
+            });
+            renderReportsGrid();
+        }
+
+        function toggleTemplatePreview() {
+            const box = document.getElementById('template-preview-box');
+            box.classList.toggle('hidden');
+        }
+
+        function canManageReport(report) {
+            if (state.role === 'admin') return true;
+            if (state.role === 'cawangan') {
+                return report.peringkat === 'Cawangan' && report.negeri === state.sessionState;
+            }
+            return false;
+        }
+
+        // ==================== PAPARAN KAD LAPORAN ====================
+        function renderReportsGrid() {
+            const grid = document.getElementById('reports-grid');
+            const summary = document.getElementById('reports-summary-text');
+            const negeriFilter = document.getElementById('filter-negeri').value;
+            const searchTerm = (document.getElementById('filter-search').value || '').trim().toLowerCase();
+
+            const filtered = state.reports.filter(r => {
+                if (state.filterLevel !== 'Semua' && r.peringkat !== state.filterLevel) return false;
+                if (negeriFilter !== 'Semua' && r.negeri !== negeriFilter) return false;
+                if (searchTerm) {
+                    const hay = `${r.nama} ${r.lokasi} ${r.negeri} ${r.keterangan}`.toLowerCase();
+                    if (!hay.includes(searchTerm)) return false;
+                }
+                return true;
             });
 
-            setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-2');
-                setTimeout(() => toast.remove(), 300);
-            }, 3500);
-        }
+            summary.textContent = `Memaparkan ${filtered.length} daripada ${state.reports.length} laporan aktiviti.`;
 
-        // =========================================================================
-        // 5. PAPARAN AWAM: PROGRAM KEBANGSAAN (TEMPLET KOSONG & PROGRAM ADMIN)
-        // =========================================================================
-        function renderPublicNationalPrograms() {
-            const grid = document.getElementById('public-national-programs-grid');
-            if (!grid) return;
-
-            // Jika tiada program dimasukkan secara manual oleh Admin, papar 2 kad templet kosong yang kemas
-            if (!appState.programs || appState.programs.length === 0) {
-                grid.innerHTML = [1, 2].map(slotNum => `
-                    <article class="bg-white rounded-3xl p-6 sm:p-8 border-2 border-dashed border-gold-300 card-shadow flex flex-col justify-between">
-                        <div>
-                            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-gold-100 text-gold-800 border border-gold-300">
-                                    <i class="fa-regular fa-clock mr-1"></i> Templet Program Kebangsaan #${slotNum}
-                                </span>
-                                <span class="text-xs font-semibold text-slate-400">Menunggu Kemaskini Admin</span>
-                            </div>
-
-                            <!-- 1. Nama Program (Placeholder) -->
-                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-forest-900/70 italic mb-3">
-                                [Nama Program Kebangsaan]
-                            </h3>
-
-                            <!-- 2. Tarikh & 3. Lokasi (Placeholder) -->
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3.5 rounded-2xl bg-cream-50 border border-gold-200 mb-4 text-xs sm:text-sm">
-                                <div class="flex items-center gap-2 text-slate-600">
-                                    <i class="fa-regular fa-calendar text-forest-700 w-4 text-center"></i>
-                                    <span><strong>Tarikh:</strong> Akan Diumumkan</span>
-                                </div>
-                                <div class="flex items-center gap-2 text-slate-600">
-                                    <i class="fa-solid fa-location-dot text-forest-700 w-4 text-center"></i>
-                                    <span><strong>Lokasi:</strong> Akan Diumumkan</span>
-                                </div>
-                            </div>
-
-                            <!-- 4. Keterangan (Placeholder) -->
-                            <p class="text-slate-500 text-sm leading-relaxed mb-5">
-                                Keterangan program kebangsaan akan dikemaskini secara rasmi oleh Setiausaha Agung PGLMPPM. Ruangan ini disediakan khas untuk hebahan aktiviti induk persatuan.
-                            </p>
-                        </div>
-
-                        <!-- 5. 2 Slot Bingkai Gambar Placeholder -->
-                        <div>
-                            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Galeri Gambar Program (2 Keping)</p>
-                            <div class="grid grid-cols-2 gap-3">
-                                <div class="h-36 sm:h-44 rounded-2xl bg-cream-100 border-2 border-dashed border-gold-300 flex flex-col items-center justify-center text-slate-400 p-3 text-center">
-                                    <i class="fa-solid fa-camera text-2xl text-gold-500/70 mb-1.5"></i>
-                                    <span class="text-xs font-bold text-forest-900/60">Gambar 1</span>
-                                    <span class="text-[10px] text-slate-400 mt-0.5">Slot Gambar Program</span>
-                                </div>
-                                <div class="h-36 sm:h-44 rounded-2xl bg-cream-100 border-2 border-dashed border-gold-300 flex flex-col items-center justify-center text-slate-400 p-3 text-center">
-                                    <i class="fa-regular fa-images text-2xl text-gold-500/70 mb-1.5"></i>
-                                    <span class="text-xs font-bold text-forest-900/60">Gambar 2</span>
-                                    <span class="text-[10px] text-slate-400 mt-0.5">Slot Gambar Program</span>
-                                </div>
-                            </div>
-                        </div>
-                    </article>
-                `).join('');
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-3xl p-10 border border-dashed border-gold-300 text-center">
+                        <i class="fa-regular fa-folder-open text-3xl text-gold-500 mb-2"></i>
+                        <p class="font-serif text-lg font-bold text-forest-900">Tiada laporan sepadan dengan penapis</p>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">Cuba tukar Peringkat, Negeri atau kata kunci carian.</p>
+                    </div>
+                `;
                 return;
             }
 
-            // Jika Admin telah memasukkan Program Kebangsaan sebenar
-            grid.innerHTML = appState.programs.map(prog => {
-                const img1Html = prog.img1
-                    ? `<button type="button" onclick="openLightbox('${prog.img1.replace(/'/g, "\\'")}', '${(prog.nama + ' - Gambar 1').replace(/'/g, "\\'")}')" class="group relative h-44 sm:h-52 rounded-2xl overflow-hidden border border-gold-300 bg-slate-100 focus:outline-none">
-                           <img src="${prog.img1}" alt="${prog.nama} - Gambar 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                           <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/60 text-white text-[10px] font-semibold"><i class="fa-solid fa-expand mr-1"></i>Gambar 1</span>
-                       </button>`
-                    : `<div class="h-44 sm:h-52 rounded-2xl bg-cream-100 border-2 border-dashed border-gold-300 flex flex-col items-center justify-center text-slate-400">
-                           <i class="fa-regular fa-image text-2xl text-gold-500/70 mb-1"></i>
-                           <span class="text-xs font-semibold">Gambar 1 (Belum Dimuat Naik)</span>
-                       </div>`;
+            grid.innerHTML = filtered.map(r => {
+                const photos = Array.isArray(r.photos) ? r.photos : ['', '', '', ''];
+                const photoGridHtml = [0, 1, 2, 3].map(idx => {
+                    const src = photos[idx] || '';
+                    if (src) {
+                        return `
+                            <button type="button" onclick="openLightbox('${escapeHtml(src)}', '${escapeHtml(r.nama)} — Gambar ${idx + 1}')" class="group relative h-32 sm:h-36 rounded-xl overflow-hidden border border-gold-300 bg-cream-100 focus:outline-none">
+                                <img src="${escapeHtml(src)}" alt="Gambar ${idx + 1}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                <span class="absolute bottom-1.5 right-1.5 px-2 py-0.5 rounded bg-black/65 text-white text-[10px] font-bold">Gambar ${idx + 1}</span>
+                            </button>
+                        `;
+                    }
+                    return `
+                        <div class="h-32 sm:h-36 rounded-xl bg-cream-100 border border-dashed border-gold-300 flex flex-col items-center justify-center text-slate-400 text-xs font-semibold">
+                            <i class="fa-regular fa-image text-lg text-gold-500/70 mb-1"></i>
+                            Gambar ${idx + 1}
+                        </div>
+                    `;
+                }).join('');
 
-                const img2Html = prog.img2
-                    ? `<button type="button" onclick="openLightbox('${prog.img2.replace(/'/g, "\\'")}', '${(prog.nama + ' - Gambar 2').replace(/'/g, "\\'")}')" class="group relative h-44 sm:h-52 rounded-2xl overflow-hidden border border-gold-300 bg-slate-100 focus:outline-none">
-                           <img src="${prog.img2}" alt="${prog.nama} - Gambar 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                           <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/60 text-white text-[10px] font-semibold"><i class="fa-solid fa-expand mr-1"></i>Gambar 2</span>
-                       </button>`
-                    : `<div class="h-44 sm:h-52 rounded-2xl bg-cream-100 border-2 border-dashed border-gold-300 flex flex-col items-center justify-center text-slate-400">
-                           <i class="fa-regular fa-image text-2xl text-gold-500/70 mb-1"></i>
-                           <span class="text-xs font-semibold">Gambar 2 (Belum Dimuat Naik)</span>
-                       </div>`;
+                const manageBtns = canManageReport(r) ? `
+                    <button type="button" onclick="editReport('${r.id}')" class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold">
+                        <i class="fa-solid fa-pen mr-1"></i>Edit
+                    </button>
+                    <button type="button" onclick="deleteReport('${r.id}')" class="px-3 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold">
+                        <i class="fa-solid fa-trash mr-1"></i>Padam
+                    </button>
+                ` : '';
+
+                const badgeCls = r.peringkat === 'Kebangsaan'
+                    ? 'bg-forest-800 text-gold-300'
+                    : 'bg-gold-100 text-forest-900 border border-gold-400';
 
                 return `
-                    <article class="bg-white rounded-3xl p-6 sm:p-8 border border-gold-300 card-shadow flex flex-col justify-between">
+                    <article class="bg-white rounded-3xl p-5 sm:p-6 border border-gold-300 card-shadow flex flex-col justify-between">
                         <div>
-                            <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-forest-800 text-gold-300">
-                                    <i class="fa-solid fa-star text-gold-400 mr-1"></i> Program Kebangsaan PGLMPPM
-                                </span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="px-3 py-1 rounded-full text-xs font-extrabold ${badgeCls}">${escapeHtml(r.peringkat)}</span>
+                                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-cream-100 text-forest-900 border border-gold-200">
+                                        <i class="fa-solid fa-location-dot text-gold-700 mr-1"></i>${escapeHtml(r.negeri)}
+                                    </span>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-500">${escapeHtml(r.tarikh)}</span>
                             </div>
 
-                            <h3 class="font-serif text-xl sm:text-2xl font-bold text-forest-950 leading-snug mb-3">${prog.nama}</h3>
+                            <h3 class="font-serif text-xl font-bold text-forest-950 leading-snug mb-2">${escapeHtml(r.nama)}</h3>
 
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3.5 rounded-2xl bg-cream-50 border border-gold-200 mb-4 text-xs sm:text-sm">
-                                <div class="flex items-center gap-2 text-slate-700">
-                                    <i class="fa-regular fa-calendar text-forest-700 w-4 text-center"></i>
-                                    <span><strong>Tarikh:</strong> ${prog.tarikh}</span>
-                                </div>
-                                <div class="flex items-center gap-2 text-slate-700">
-                                    <i class="fa-solid fa-location-dot text-forest-700 w-4 text-center"></i>
-                                    <span><strong>Lokasi:</strong> ${prog.lokasi}</span>
-                                </div>
-                            </div>
+                            <p class="text-xs font-semibold text-forest-800 mb-3">
+                                <i class="fa-solid fa-map-pin text-gold-600 mr-1.5"></i>Lokasi: ${escapeHtml(r.lokasi)}
+                            </p>
 
-                            <p class="text-slate-600 text-sm leading-relaxed whitespace-pre-line mb-5">${prog.keterangan}</p>
+                            <p class="text-sm text-slate-600 leading-relaxed whitespace-pre-line mb-4">${escapeHtml(r.keterangan)}</p>
+
+                            <div class="grid grid-cols-2 gap-2.5 mb-5">${photoGridHtml}</div>
                         </div>
 
-                        <div>
-                            <p class="text-[11px] font-bold uppercase tracking-wider text-forest-800 mb-2">Dokumentasi Gambar Program</p>
-                            <div class="grid grid-cols-2 gap-3">
-                                ${img1Html}
-                                ${img2Html}
-                            </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-gold-200">
+                            <button type="button" onclick="openPdfPreview('${r.id}')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-forest-800 hover:bg-forest-900 text-gold-200 text-xs sm:text-sm font-bold shadow-sm transition-colors">
+                                <i class="fa-solid fa-file-pdf text-gold-400"></i>
+                                <span>Cetak / Muat Turun PDF (1 Muka Surat)</span>
+                            </button>
+                            <div class="flex items-center gap-2">${manageBtns}</div>
                         </div>
                     </article>
                 `;
             }).join('');
         }
 
-        // Lightbox Gambar
-        function openLightbox(src, caption) {
-            document.getElementById('lightbox-img').src = src;
-            document.getElementById('lightbox-caption').textContent = caption;
-            document.getElementById('image-lightbox-modal').classList.remove('hidden');
+        // ==================== LOG MASUK & PERANAN ====================
+        function openRoleLoginModal(roleType) {
+            document.getElementById('login-role-type').value = roleType;
+            document.getElementById('login-pin').value = '';
+
+            const stateWrap = document.getElementById('login-state-wrap');
+            const title = document.getElementById('login-modal-title');
+            const desc = document.getElementById('login-modal-desc');
+            const hint = document.getElementById('login-hint-box');
+
+            if (roleType === 'admin') {
+                stateWrap.classList.add('hidden');
+                title.textContent = 'Log Masuk Setiausaha Agung';
+                desc.textContent = 'Puan Marziyana binti Awang (019-6465550) — Akses penuh laporan Kebangsaan & Cawangan.';
+                hint.innerHTML = '<strong>Petunjuk Ujian:</strong> Gunakan PIN <code>2026</code> atau <code>0196465550</code>.';
+            } else {
+                stateWrap.classList.remove('hidden');
+                title.textContent = 'Log Masuk Setiausaha Cawangan';
+                desc.textContent = 'Pilih negeri anda untuk mengurus laporan aktiviti cawangan masing-masing.';
+                const selectedSt = document.getElementById('login-negeri').value || 'Johor';
+                hint.innerHTML = `<strong>Petunjuk Ujian:</strong> Kod lalai negeri ialah <code>1101</code> (Johor) hingga <code>1111</code> (WP Kuala Lumpur). Contoh <strong>${escapeHtml(selectedSt)}</strong>: <code>${escapeHtml(state.statePins[selectedSt] || '1101')}</code>.`;
+                document.getElementById('login-negeri').onchange = () => {
+                    const st = document.getElementById('login-negeri').value;
+                    hint.innerHTML = `<strong>Petunjuk Ujian:</strong> Kod lalai negeri ialah <code>1101</code>–<code>1111</code>. Kod <strong>${escapeHtml(st)}</strong>: <code>${escapeHtml(state.statePins[st] || '1101')}</code>.`;
+                };
+            }
+
+            document.getElementById('role-login-modal').classList.remove('hidden');
+            document.getElementById('login-pin').focus();
         }
 
-        function closeLightbox() {
-            document.getElementById('image-lightbox-modal').classList.add('hidden');
-            document.getElementById('lightbox-img').src = '';
+        function closeRoleLoginModal() {
+            document.getElementById('role-login-modal').classList.add('hidden');
         }
 
-        // =========================================================================
-        // 6. PAPARAN AWAM: HUBUNGI CAWANGAN (HANYA PENGERUSI & SETIAUSAHA CAWANGAN)
-        // =========================================================================
-        function renderStateBranchContacts(selectedState) {
-            const heading = document.getElementById('selected-state-heading');
-            const container = document.getElementById('state-contacts-container');
-            if (heading) heading.textContent = selectedState;
-            if (!container) return;
+        function submitRoleLogin(e) {
+            e.preventDefault();
+            const roleType = document.getElementById('login-role-type').value;
+            const pin = document.getElementById('login-pin').value.trim().replace(/-/g, '');
 
-            const branch = appState.branches[selectedState];
-            if (!branch) return;
-
-            const cards = [
-                {
-                    role: "PENGERUSI CAWANGAN",
-                    name: branch.chairName,
-                    phone: branch.chairPhone,
-                    badgeClass: "bg-forest-800 text-gold-300"
-                },
-                {
-                    role: "SETIAUSAHA CAWANGAN",
-                    name: branch.secName,
-                    phone: branch.secPhone,
-                    badgeClass: "bg-gold-100 text-forest-900 border border-gold-300"
+            if (roleType === 'admin') {
+                if (pin === state.adminPin || pin === '2026' || pin === '0196465550' || pin === '60196465550') {
+                    state.role = 'admin';
+                    state.sessionState = null;
+                    closeRoleLoginModal();
+                    applyRoleWorkspace();
+                    showToast('Log masuk Setiausaha Agung berjaya.');
+                } else {
+                    showToast('PIN Setiausaha Agung tidak sah.', 'error');
                 }
-            ];
+            } else {
+                const negeri = document.getElementById('login-negeri').value;
+                const expectedPin = String(state.statePins[negeri] || '1111').trim();
+                if (pin === expectedPin) {
+                    state.role = 'cawangan';
+                    state.sessionState = negeri;
+                    closeRoleLoginModal();
+                    applyRoleWorkspace();
+                    showToast(`Log masuk Setiausaha Cawangan ${negeri} berjaya.`);
+                } else {
+                    showToast(`Kod akses bagi ${negeri} tidak sah.`, 'error');
+                }
+            }
+        }
 
-            container.innerHTML = cards.map(person => {
-                const waTemplate = `Assalamualaikum ${person.name}, saya berminat untuk mendaftar sebagai ahli baharu PGLMPPM Cawangan ${selectedState}.`;
-                const waUrl = buildWhatsAppUrl(person.phone, waTemplate);
-                const telUrl = buildTelUrl(person.phone);
+        function logoutCurrentRole() {
+            state.role = null;
+            state.sessionState = null;
+            resetReportForm();
+            applyRoleWorkspace();
+            showToast('Anda telah log keluar.');
+        }
 
+        function applyRoleWorkspace() {
+            const ws = document.getElementById('role-workspace-section');
+            const badge = document.getElementById('active-session-badge');
+            const badgeLabel = document.getElementById('active-session-label');
+            const logoutBtn = document.getElementById('btn-logout-role');
+            const backupCtrls = document.getElementById('admin-backup-controls');
+            const adminTabs = document.getElementById('admin-tabs-bar');
+            const pill = document.getElementById('workspace-role-pill');
+            const title = document.getElementById('workspace-title');
+            const subtitle = document.getElementById('workspace-subtitle');
+            const peringkatSel = document.getElementById('rep-peringkat');
+            const negeriSel = document.getElementById('rep-negeri');
+
+            if (!state.role) {
+                ws.classList.add('hidden');
+                badge.classList.add('hidden');
+                logoutBtn.classList.add('hidden');
+                renderReportsGrid();
+                return;
+            }
+
+            ws.classList.remove('hidden');
+            badge.classList.remove('hidden');
+            badge.classList.add('inline-flex');
+            logoutBtn.classList.remove('hidden');
+            logoutBtn.classList.add('inline-flex');
+
+            if (state.role === 'admin') {
+                badgeLabel.textContent = 'Setiausaha Agung';
+                backupCtrls.classList.remove('hidden');
+                adminTabs.classList.remove('hidden');
+                pill.textContent = 'Akses Penuh • Setiausaha Agung';
+                title.textContent = 'Pengurusan Laporan Kebangsaan & Cawangan';
+                subtitle.textContent = 'Puan Marziyana binti Awang (019-6465550) — Tambah, edit, padam semua laporan & urus PIN negeri.';
+                peringkatSel.disabled = false;
+                negeriSel.disabled = false;
+                renderAdminStatePins();
+                switchAdminTab('laporan');
+            } else {
+                badgeLabel.textContent = `Cawangan: ${state.sessionState}`;
+                backupCtrls.classList.add('hidden');
+                adminTabs.classList.add('hidden');
+                document.getElementById('admin-tab-laporan').classList.remove('hidden');
+                document.getElementById('admin-tab-kod-negeri').classList.add('hidden');
+                pill.textContent = `Setiausaha Cawangan • ${state.sessionState}`;
+                title.textContent = `Laporan Aktiviti Cawangan ${state.sessionState}`;
+                subtitle.textContent = `Anda hanya boleh menambah, mengedit dan memadam laporan Cawangan bagi negeri ${state.sessionState}.`;
+                peringkatSel.value = 'Cawangan';
+                peringkatSel.disabled = true;
+                negeriSel.value = state.sessionState;
+                negeriSel.disabled = true;
+            }
+
+            renderPhotoSlotInputs();
+            renderWorkspaceReportList();
+            renderReportsGrid();
+        }
+
+        function switchAdminTab(tab) {
+            document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`admin-tab-${tab}`).classList.remove('hidden');
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                const active = btn.id === `tab-btn-${tab}`;
+                btn.className = active
+                    ? 'admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gold-500 text-slate-950'
+                    : 'admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 text-slate-300 hover:bg-slate-700';
+            });
+        }
+
+        function syncFormStateLock() {
+            if (state.role === 'cawangan') {
+                document.getElementById('rep-peringkat').value = 'Cawangan';
+                document.getElementById('rep-negeri').value = state.sessionState;
+            }
+        }
+
+        // ==================== BORANG 4 GAMBAR & CRUD LAPORAN ====================
+        function renderPhotoSlotInputs() {
+            const host = document.getElementById('form-photo-slots');
+            host.innerHTML = [0, 1, 2, 3].map(idx => {
+                const src = state.tempPhotos[idx] || '';
                 return `
-                    <div class="bg-cream-50 text-slate-800 rounded-2xl p-6 sm:p-7 border-2 border-gold-400 shadow-xl flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wide ${person.badgeClass}">
-                                    ${person.role}
-                                </span>
-                                <span class="text-xs font-bold text-forest-700">${selectedState}</span>
-                            </div>
-
-                            <h4 class="font-serif text-lg sm:text-xl font-bold text-forest-950 leading-snug">${person.name}</h4>
-
-                            <div class="mt-4 p-3.5 rounded-xl bg-white border border-gold-200 flex items-center justify-between">
-                                <div class="flex items-center gap-2.5">
-                                    <div class="w-9 h-9 rounded-lg bg-forest-50 text-forest-800 flex items-center justify-center">
-                                        <i class="fa-solid fa-phone"></i>
-                                    </div>
-                                    <div>
-                                        <span class="block text-[10px] font-bold uppercase text-slate-400">No. Telefon Rasmi</span>
-                                        <span class="text-base font-extrabold text-forest-900 tracking-wide">${person.phone}</span>
-                                    </div>
-                                </div>
-                                <button type="button" onclick="copyPhoneNumber('${person.phone}', '${person.role} ${selectedState}')" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors" title="Salin No. Telefon">
-                                    <i class="fa-regular fa-copy mr-1"></i> Salin
-                                </button>
-                            </div>
+                    <div class="bg-slate-900 border border-slate-600 rounded-xl p-3 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-200">Gambar ${idx + 1}</span>
+                            <button type="button" onclick="clearPhotoSlot(${idx})" class="text-[11px] text-rose-400 hover:underline">Buang</button>
                         </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5 pt-4 border-t border-gold-200">
-                            <a href="${waUrl}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
-                                <i class="fa-brands fa-whatsapp text-base"></i>
-                                <span>WhatsApp untuk Daftar</span>
-                            </a>
-                            <a href="${telUrl}" class="inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-forest-800 hover:bg-forest-900 text-gold-200 text-xs sm:text-sm font-bold shadow-sm transition-colors">
-                                <i class="fa-solid fa-phone-volume text-gold-400"></i>
-                                <span>Hubungi / Telefon</span>
-                            </a>
+                        <div id="slot-preview-${idx}" class="h-24 rounded-lg bg-slate-800 border border-dashed border-slate-600 flex items-center justify-center overflow-hidden text-slate-400 text-xs">
+                            ${src ? `<img src="${escapeHtml(src)}" alt="Pratonton ${idx + 1}" class="w-full h-full object-cover">` : `<span>Tiada Gambar ${idx + 1}</span>`}
                         </div>
+                        <input type="file" accept="image/*" onchange="handlePhotoFile(event, ${idx})" class="block w-full text-[11px] text-slate-300 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:font-semibold file:bg-gold-500 file:text-slate-950 cursor-pointer">
+                        <input type="url" value="${src.startsWith('http') ? escapeHtml(src) : ''}" oninput="handlePhotoUrl(this.value, ${idx})" placeholder="Atau URL gambar ${idx + 1}..." class="w-full px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white focus:border-gold-400 focus:outline-none">
                     </div>
                 `;
             }).join('');
         }
 
-        // =========================================================================
-        // 7. PAPARAN AWAM: CARTA ORGANISASI (17 AHLI JAWATANKUASA KEBANGSAAN)
-        // =========================================================================
-        function renderAjk17Chart() {
-            const grid = document.getElementById('ajk-17-chart-grid');
-            if (!grid) return;
-
-            grid.innerHTML = AJK_KEBANGSAAN_17.map((nama, index) => `
-                <div class="bg-white rounded-2xl p-4 border border-gold-300 hover:border-forest-700 shadow-sm flex items-start gap-3 transition-all">
-                    <span class="w-7 h-7 rounded-lg bg-forest-800 text-gold-300 text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">
-                        ${index + 1}
-                    </span>
-                    <div>
-                        <span class="block text-[10px] font-bold uppercase tracking-wider text-gold-700">AJK Kebangsaan</span>
-                        <p class="font-serif text-sm sm:text-base font-bold text-forest-950 leading-snug mt-0.5">${nama}</p>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // =========================================================================
-        // 8. PANEL ADMIN: LOG MASUK, URUS PROGRAM KEBANGSAAN & CONTACT CAWANGAN
-        // =========================================================================
-        function toggleMobileMenu() {
-            document.getElementById('mobile-menu').classList.toggle('hidden');
-        }
-
-        function handleAdminButtonClick() {
-            if (appState.isAdmin) {
-                document.getElementById('admin-dashboard-section').scrollIntoView({ behavior: 'smooth' });
-            } else {
-                document.getElementById('admin-login-modal').classList.remove('hidden');
-                document.getElementById('admin-passcode-input').focus();
-            }
-        }
-
-        function closeAdminModal() {
-            document.getElementById('admin-login-modal').classList.add('hidden');
-            document.getElementById('admin-passcode-input').value = '';
-        }
-
-        function verifyAdminLogin(e) {
-            e.preventDefault();
-            const rawInput = document.getElementById('admin-passcode-input').value.trim().replace(/-/g, '');
-            if (rawInput === appState.adminPin || rawInput === '2026' || rawInput === '0196465550' || rawInput === '60196465550') {
-                appState.isAdmin = true;
-                closeAdminModal();
-                document.getElementById('admin-dashboard-section').classList.remove('hidden');
-                document.getElementById('admin-btn-label').textContent = 'Panel Admin (Aktif)';
-                refreshAdminUI();
-                showToast("Selamat datang Puan Marziyana binti Awang! Panel Admin telah dibuka.");
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            } else {
-                showToast("Kod PIN atau No. Telefon tidak sah. Sila masukkan 2026 atau 0196465550.", "error");
-            }
-        }
-
-        function logoutAdmin() {
-            appState.isAdmin = false;
-            document.getElementById('admin-dashboard-section').classList.add('hidden');
-            document.getElementById('admin-btn-label').textContent = 'Akses Admin';
-            showToast("Anda telah log keluar daripada mod pentadbir.");
-        }
-
-        function switchAdminTab(tabName) {
-            document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
-            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
-                btn.classList.remove('bg-gold-500', 'text-slate-950');
-                btn.classList.add('bg-slate-800', 'text-slate-300');
-            });
-
-            document.getElementById(`admin-tab-${tabName}`).classList.remove('hidden');
-            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
-            activeBtn.classList.remove('bg-slate-800', 'text-slate-300');
-            activeBtn.classList.add('bg-gold-500', 'text-slate-950');
-        }
-
-        // --- Muat Naik & Pratonton 2 Gambar Program (Dengan Pemampatan Automatik Canvas) ---
-        function handleImageFileUpload(event, slotNumber) {
+        function handlePhotoFile(event, idx) {
             const file = event.target.files[0];
             if (!file) return;
-
             const reader = new FileReader();
-            reader.onload = function(e) {
+            reader.onload = e => {
                 const img = new Image();
-                img.onload = function() {
-                    // Mampatkan imej supaya muat dengan selesa dalam localStorage
+                img.onload = () => {
                     const canvas = document.createElement('canvas');
-                    const maxDim = 900;
-                    let width = img.width;
-                    let height = img.height;
-                    if (width > maxDim || height > maxDim) {
-                        if (width > height) {
-                            height = Math.round((height * maxDim) / width);
-                            width = maxDim;
-                        } else {
-                            width = Math.round((width * maxDim) / height);
-                            height = maxDim;
-                        }
+                    const maxDim = 820;
+                    let w = img.width, h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+                        else { w = Math.round(w * maxDim / h); h = maxDim; }
                     }
-                    canvas.width = width;
-                    canvas.height = height;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, width, height);
-                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.8);
-
-                    if (slotNumber === 1) {
-                        appState.tempImg1 = compressedDataUrl;
-                        document.getElementById('prog-img-url-1').value = '';
-                    } else {
-                        appState.tempImg2 = compressedDataUrl;
-                        document.getElementById('prog-img-url-2').value = '';
-                    }
-                    updateImagePreviewBox(slotNumber, compressedDataUrl);
+                    canvas.width = w;
+                    canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    state.tempPhotos[idx] = canvas.toDataURL('image/jpeg', 0.78);
+                    renderPhotoSlotInputs();
                 };
                 img.src = e.target.result;
             };
             reader.readAsDataURL(file);
         }
 
-        function handleImageUrlInput(url, slotNumber) {
-            const cleanUrl = url.trim();
-            if (slotNumber === 1) {
-                appState.tempImg1 = cleanUrl;
-                document.getElementById('prog-img-file-1').value = '';
-            } else {
-                appState.tempImg2 = cleanUrl;
-                document.getElementById('prog-img-file-2').value = '';
-            }
-            updateImagePreviewBox(slotNumber, cleanUrl);
-        }
-
-        function updateImagePreviewBox(slotNumber, src) {
-            const box = document.getElementById(`preview-box-${slotNumber}`);
-            if (!box) return;
-            if (src) {
-                box.innerHTML = `<img src="${src}" alt="Pratonton Gambar ${slotNumber}" class="w-full h-full object-cover">`;
-            } else {
-                box.innerHTML = `
-                    <i class="fa-regular fa-image text-xl mb-1"></i>
-                    <span>Tiada Gambar ${slotNumber}</span>
-                `;
+        function handlePhotoUrl(val, idx) {
+            state.tempPhotos[idx] = val.trim();
+            const box = document.getElementById(`slot-preview-${idx}`);
+            if (box) {
+                box.innerHTML = state.tempPhotos[idx]
+                    ? `<img src="${escapeHtml(state.tempPhotos[idx])}" alt="Pratonton ${idx + 1}" class="w-full h-full object-cover">`
+                    : `<span>Tiada Gambar ${idx + 1}</span>`;
             }
         }
 
-        function clearProgramImage(slotNumber) {
-            if (slotNumber === 1) {
-                appState.tempImg1 = '';
-                document.getElementById('prog-img-file-1').value = '';
-                document.getElementById('prog-img-url-1').value = '';
-            } else {
-                appState.tempImg2 = '';
-                document.getElementById('prog-img-file-2').value = '';
-                document.getElementById('prog-img-url-2').value = '';
-            }
-            updateImagePreviewBox(slotNumber, '');
+        function clearPhotoSlot(idx) {
+            state.tempPhotos[idx] = '';
+            renderPhotoSlotInputs();
         }
 
-        // --- CRUD Program Kebangsaan ---
-        function saveNationalProgram(e) {
+        function saveReport(e) {
             e.preventDefault();
-            const editId = document.getElementById('edit-prog-id').value;
-            const programObj = {
-                id: editId || 'prog_' + Date.now(),
-                nama: document.getElementById('prog-nama').value.trim(),
-                tarikh: document.getElementById('prog-tarikh').value.trim(),
-                lokasi: document.getElementById('prog-lokasi').value.trim(),
-                keterangan: document.getElementById('prog-keterangan').value.trim(),
-                img1: appState.tempImg1 || '',
-                img2: appState.tempImg2 || ''
+            if (!state.role) return;
+
+            const editId = document.getElementById('edit-report-id').value;
+            let peringkat = document.getElementById('rep-peringkat').value;
+            let negeri = document.getElementById('rep-negeri').value;
+
+            if (state.role === 'cawangan') {
+                peringkat = 'Cawangan';
+                negeri = state.sessionState;
+            }
+
+            const payload = {
+                id: editId || 'rep_' + Date.now(),
+                peringkat,
+                negeri,
+                nama: document.getElementById('rep-nama').value.trim(),
+                tarikh: document.getElementById('rep-tarikh').value.trim(),
+                lokasi: document.getElementById('rep-lokasi').value.trim(),
+                keterangan: document.getElementById('rep-keterangan').value.trim(),
+                photos: [...state.tempPhotos],
+                updatedAt: new Date().toISOString().slice(0, 10)
             };
 
             if (editId) {
-                const idx = appState.programs.findIndex(p => p.id === editId);
-                if (idx > -1) appState.programs[idx] = programObj;
-                showToast("Program Kebangsaan berjaya dikemaskini!");
+                const idx = state.reports.findIndex(r => r.id === editId);
+                if (idx > -1) state.reports[idx] = payload;
+                showToast('Laporan aktiviti berjaya dikemaskini.');
             } else {
-                appState.programs.unshift(programObj);
-                showToast("Program Kebangsaan baharu telah disiarkan!");
+                state.reports.unshift(payload);
+                showToast('Laporan aktiviti baharu berjaya disimpan.');
             }
 
-            saveProgramsToStorage();
-            resetProgramForm();
-            renderPublicNationalPrograms();
-            renderAdminProgramList();
+            saveReports();
+            resetReportForm();
+            renderWorkspaceReportList();
+            renderReportsGrid();
         }
 
-        function editNationalProgram(id) {
-            const prog = appState.programs.find(p => p.id === id);
-            if (!prog) return;
+        function editReport(id) {
+            const r = state.reports.find(item => item.id === id);
+            if (!r || !canManageReport(r)) return;
 
-            document.getElementById('edit-prog-id').value = prog.id;
-            document.getElementById('prog-nama').value = prog.nama;
-            document.getElementById('prog-tarikh').value = prog.tarikh;
-            document.getElementById('prog-lokasi').value = prog.lokasi;
-            document.getElementById('prog-keterangan').value = prog.keterangan;
-
-            appState.tempImg1 = prog.img1 || '';
-            appState.tempImg2 = prog.img2 || '';
-            updateImagePreviewBox(1, appState.tempImg1);
-            updateImagePreviewBox(2, appState.tempImg2);
-
-            document.getElementById('form-program-title').textContent = 'Kemaskini Program Kebangsaan';
-            document.getElementById('btn-cancel-edit-prog').classList.remove('hidden');
-        }
-
-        function deleteNationalProgram(id) {
-            appState.programs = appState.programs.filter(p => p.id !== id);
-            saveProgramsToStorage();
-            renderPublicNationalPrograms();
-            renderAdminProgramList();
-            showToast("Program Kebangsaan telah dipadam.");
-        }
-
-        function resetProgramsToTemplate() {
-            appState.programs = [];
-            saveProgramsToStorage();
-            resetProgramForm();
-            renderPublicNationalPrograms();
-            renderAdminProgramList();
-            showToast("Paparan telah ditetapkan semula kepada templet kosong.");
-        }
-
-        function resetProgramForm() {
-            document.getElementById('form-admin-program').reset();
-            document.getElementById('edit-prog-id').value = '';
-            appState.tempImg1 = '';
-            appState.tempImg2 = '';
-            updateImagePreviewBox(1, '');
-            updateImagePreviewBox(2, '');
-            document.getElementById('form-program-title').textContent = 'Masukkan Program Kebangsaan Baharu';
-            document.getElementById('btn-cancel-edit-prog').classList.add('hidden');
-        }
-
-        function renderAdminProgramList() {
-            const list = document.getElementById('admin-program-list');
-            if (!list) return;
-
-            if (appState.programs.length === 0) {
-                list.innerHTML = `
-                    <div class="p-5 rounded-xl bg-slate-900/70 border border-dashed border-slate-700 text-center text-xs text-slate-400">
-                        Tiada program dimasukkan lagi. Laman awam kini memaparkan <strong>Templet Kosong</strong>. Sila isi borang di sebelah kiri untuk menyiarkan program pertama.
-                    </div>
-                `;
+            if (!state.role) {
+                openRoleLoginModal(r.peringkat === 'Cawangan' ? 'cawangan' : 'admin');
                 return;
             }
 
-            list.innerHTML = appState.programs.map(prog => `
-                <div class="bg-slate-900/90 border border-slate-700 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="space-y-1">
-                        <h4 class="font-bold text-white text-sm">${prog.nama}</h4>
-                        <p class="text-xs text-gold-400"><i class="fa-regular fa-calendar mr-1"></i>${prog.tarikh} • <i class="fa-solid fa-location-dot mr-1"></i>${prog.lokasi}</p>
-                        <p class="text-[11px] text-slate-400">Gambar: ${prog.img1 ? 'Gambar 1 Ada' : 'Tiada'} | ${prog.img2 ? 'Gambar 2 Ada' : 'Tiada'}</p>
+            document.getElementById('edit-report-id').value = r.id;
+            document.getElementById('rep-peringkat').value = r.peringkat;
+            document.getElementById('rep-negeri').value = r.negeri;
+            document.getElementById('rep-nama').value = r.nama;
+            document.getElementById('rep-tarikh').value = r.tarikh;
+            document.getElementById('rep-lokasi').value = r.lokasi;
+            document.getElementById('rep-keterangan').value = r.keterangan;
+            state.tempPhotos = [0, 1, 2, 3].map(i => (r.photos && r.photos[i]) || '');
+
+            document.getElementById('report-form-heading').textContent = 'Kemaskini Laporan Aktiviti';
+            document.getElementById('btn-cancel-edit-report').classList.remove('hidden');
+            renderPhotoSlotInputs();
+            document.getElementById('role-workspace-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function deleteReport(id) {
+            const r = state.reports.find(item => item.id === id);
+            if (!r || !canManageReport(r)) return;
+            state.reports = state.reports.filter(item => item.id !== id);
+            saveReports();
+            renderWorkspaceReportList();
+            renderReportsGrid();
+            showToast('Laporan aktiviti telah dipadam.');
+        }
+
+        function resetReportForm() {
+            document.getElementById('report-form').reset();
+            document.getElementById('edit-report-id').value = '';
+            state.tempPhotos = ['', '', '', ''];
+            document.getElementById('report-form-heading').textContent = 'Masukkan Laporan Aktiviti Baharu';
+            document.getElementById('btn-cancel-edit-report').classList.add('hidden');
+            syncFormStateLock();
+            renderPhotoSlotInputs();
+        }
+
+        function renderWorkspaceReportList() {
+            const list = document.getElementById('workspace-report-list');
+            const count = document.getElementById('workspace-report-count');
+            const items = state.reports.filter(canManageReport);
+            count.textContent = String(items.length);
+
+            if (items.length === 0) {
+                list.innerHTML = `<p class="text-xs text-slate-400 p-4 rounded-xl bg-slate-900 border border-dashed border-slate-700 text-center">Belum ada laporan dalam skop anda.</p>`;
+                return;
+            }
+
+            list.innerHTML = items.map(r => `
+                <div class="bg-slate-900 border border-slate-700 rounded-xl p-3.5 flex items-start justify-between gap-2">
+                    <div class="min-w-0">
+                        <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold bg-forest-800 text-gold-300 mb-1">${escapeHtml(r.peringkat)} • ${escapeHtml(r.negeri)}</span>
+                        <h4 class="text-xs sm:text-sm font-bold text-white truncate">${escapeHtml(r.nama)}</h4>
+                        <p class="text-[11px] text-slate-400">${escapeHtml(r.tarikh)}</p>
                     </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                        <button onclick="editNationalProgram('${prog.id}')" class="px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-gold-300 text-xs font-semibold">
-                            <i class="fa-solid fa-pen-to-square"></i> Edit
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="openPdfPreview('${r.id}')" class="px-2.5 py-1.5 rounded-lg bg-forest-700 hover:bg-forest-600 text-gold-200 text-xs font-bold" title="PDF 1 Muka Surat">
+                            <i class="fa-solid fa-file-pdf"></i>
                         </button>
-                        <button onclick="deleteNationalProgram('${prog.id}')" class="px-3 py-1.5 rounded-lg bg-rose-900/60 hover:bg-rose-700 text-rose-200 text-xs font-semibold">
-                            <i class="fa-solid fa-trash"></i> Padam
+                        <button type="button" onclick="editReport('${r.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-gold-300 text-xs font-bold">
+                            <i class="fa-solid fa-pen"></i>
+                        </button>
+                        <button type="button" onclick="deleteReport('${r.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-900/70 hover:bg-rose-700 text-rose-200 text-xs font-bold">
+                            <i class="fa-solid fa-trash"></i>
                         </button>
                     </div>
                 </div>
             `).join('');
         }
 
-        // --- Admin Tab 2: Kemaskini Contact Cawangan Negeri ---
-        function populateAdminBranchDropdown() {
-            const select = document.getElementById('admin-branch-state-select');
-            if (!select) return;
-            const states = Object.keys(appState.branches);
-            select.innerHTML = states.map(st => `<option value="${st}">${st}</option>`).join('');
-            if (states.length > 0) {
-                loadBranchToAdminForm(states[0]);
-            }
-        }
-
-        function loadBranchToAdminForm(stateName) {
-            const branch = appState.branches[stateName];
-            if (!branch) return;
-            document.getElementById('edit-chair-name').value = branch.chairName;
-            document.getElementById('edit-chair-phone').value = branch.chairPhone;
-            document.getElementById('edit-sec-name').value = branch.secName;
-            document.getElementById('edit-sec-phone').value = branch.secPhone;
-        }
-
-        function saveBranchContacts(e) {
-            e.preventDefault();
-            const stateName = document.getElementById('admin-branch-state-select').value;
-            appState.branches[stateName] = {
-                chairName: document.getElementById('edit-chair-name').value.trim(),
-                chairPhone: document.getElementById('edit-chair-phone').value.trim(),
-                secName: document.getElementById('edit-sec-name').value.trim(),
-                secPhone: document.getElementById('edit-sec-phone').value.trim()
-            };
-            saveBranchesToStorage();
-            renderAdminBranchSummary();
-
-            // Kemaskini paparan awam jika negeri yang sama sedang dipilih
-            const currentPublicState = document.getElementById('state-selector').value;
-            if (currentPublicState === stateName) {
-                renderStateBranchContacts(stateName);
-            }
-            showToast(`Contact Pengerusi & Setiausaha Cawangan ${stateName} telah dikemaskini!`);
-        }
-
-        function resetBranchesToDefault() {
-            appState.branches = JSON.parse(JSON.stringify(DEFAULT_BRANCH_CONTACTS));
-            saveBranchesToStorage();
-            populateAdminBranchDropdown();
-            renderAdminBranchSummary();
-            renderStateBranchContacts(document.getElementById('state-selector').value);
-            showToast("Semua 11 contact cawangan negeri dipulihkan kepada rekod rasmi 2026–2028.");
-        }
-
-        function renderAdminBranchSummary() {
-            const container = document.getElementById('admin-branch-summary-list');
-            if (!container) return;
-
-            container.innerHTML = Object.entries(appState.branches).map(([st, data]) => `
-                <div class="bg-slate-900/90 border border-slate-700 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div class="text-xs space-y-1">
-                        <span class="inline-block px-2 py-0.5 rounded bg-forest-800 text-gold-300 font-bold">${st}</span>
-                        <p class="text-slate-200"><strong>Pengerusi:</strong> ${data.chairName} (${data.chairPhone})</p>
-                        <p class="text-slate-300"><strong>Setiausaha:</strong> ${data.secName} (${data.secPhone})</p>
+        // ==================== KOD AKSES 11 NEGERI (ADMIN) ====================
+        function renderAdminStatePins() {
+            const grid = document.getElementById('admin-state-pins-grid');
+            grid.innerHTML = NEGERI_11.map(st => `
+                <div class="bg-slate-900 border border-slate-700 rounded-xl p-3.5 flex items-center justify-between gap-2">
+                    <span class="text-xs sm:text-sm font-bold text-white">${escapeHtml(st)}</span>
+                    <div class="flex items-center gap-1.5">
+                        <input type="text" id="pin-input-${escapeHtml(st).replace(/\s+/g, '_')}" value="${escapeHtml(state.statePins[st] || '1111')}" class="w-20 px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-600 text-gold-300 text-xs font-bold text-center">
+                        <button type="button" onclick="saveSingleStatePin('${escapeHtml(st)}')" class="px-2.5 py-1.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-slate-950 text-xs font-bold">Simpan</button>
                     </div>
-                    <button onclick="selectBranchForEdit('${st}')" class="self-start sm:self-center px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-gold-300 text-xs font-semibold shrink-0">
-                        <i class="fa-solid fa-pen"></i> Edit
-                    </button>
                 </div>
             `).join('');
         }
 
-        function selectBranchForEdit(stateName) {
-            document.getElementById('admin-branch-state-select').value = stateName;
-            loadBranchToAdminForm(stateName);
+        function saveSingleStatePin(st) {
+            const input = document.getElementById(`pin-input-${st.replace(/\s+/g, '_')}`);
+            if (!input) return;
+            const val = input.value.trim();
+            if (val.length < 4) {
+                showToast('Kod PIN minimum 4 aksara.', 'error');
+                return;
+            }
+            state.statePins[st] = val;
+            saveStatePins();
+            showToast(`Kod akses Cawangan ${st} dikemaskini.`);
         }
 
-        // --- Admin Tab 3: Tukar PIN & Eksport/Import JSON ---
-        function updateAdminPin(e) {
-            e.preventDefault();
-            const newPin = document.getElementById('new-admin-pin').value.trim();
-            if (newPin.length < 4) return;
-            appState.adminPin = newPin;
-            localStorage.setItem(STORAGE_KEYS.ADMIN_PIN, newPin);
-            document.getElementById('new-admin-pin').value = '';
-            showToast("PIN keselamatan Admin berjaya ditukar!");
+        function resetStatePinsToDefault() {
+            state.statePins = { ...DEFAULT_STATE_PINS };
+            saveStatePins();
+            renderAdminStatePins();
+            showToast('Semua kod akses 11 negeri dipulihkan.');
         }
 
+        // ==================== EKSPORT / IMPORT JSON ====================
         function exportBackupJSON() {
-            const backupData = {
-                persatuan: "PGLMPPM 2026-2028",
-                tarikhEksport: new Date().toISOString(),
-                programs: appState.programs,
-                branches: appState.branches
+            const data = {
+                portal: 'PGLMPPM Laporan Aktiviti 2026-2028',
+                exportedAt: new Date().toISOString(),
+                reports: state.reports,
+                statePins: state.statePins
             };
-            const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: 'application/json' });
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `sandaran-pglmppm-${new Date().toISOString().slice(0, 10)}.json`;
+            a.download = `laporan-pglmppm-${new Date().toISOString().slice(0, 10)}.json`;
             a.click();
             URL.revokeObjectURL(url);
-            showToast("Fail sandaran JSON berjaya dimuat turun.");
+            showToast('Sandaran JSON berjaya dimuat turun.');
         }
 
         function importBackupJSON(event) {
             const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = function(e) {
+            reader.onload = e => {
                 try {
                     const parsed = JSON.parse(e.target.result);
-                    if (Array.isArray(parsed.programs)) {
-                        appState.programs = parsed.programs;
-                        saveProgramsToStorage();
+                    if (Array.isArray(parsed.reports)) {
+                        state.reports = parsed.reports;
+                        saveReports();
                     }
-                    if (parsed.branches && typeof parsed.branches === 'object') {
-                        appState.branches = parsed.branches;
-                        saveBranchesToStorage();
+                    if (parsed.statePins && typeof parsed.statePins === 'object') {
+                        state.statePins = { ...DEFAULT_STATE_PINS, ...parsed.statePins };
+                        saveStatePins();
                     }
-                    renderPublicNationalPrograms();
-                    renderStateBranchContacts(document.getElementById('state-selector').value);
-                    refreshAdminUI();
-                    showToast("Data sandaran JSON berjaya diimport dan dipulihkan!");
-                } catch (err) {
-                    showToast("Fail JSON tidak sah atau rosak.", "error");
+                    applyRoleWorkspace();
+                    showToast('Data JSON berjaya diimport.');
+                } catch {
+                    showToast('Fail JSON tidak sah.', 'error');
                 }
             };
             reader.readAsText(file);
         }
 
-        function refreshAdminUI() {
-            renderAdminProgramList();
-            populateAdminBranchDropdown();
-            renderAdminBranchSummary();
+        // ==================== CETAK / PDF 1 MUKA SURAT A4 ====================
+        function buildOnePageSheetHtml(report) {
+            const photos = Array.isArray(report.photos) ? report.photos : ['', '', '', ''];
+            const slots = [0, 1, 2, 3].map(idx => {
+                const src = photos[idx] || '';
+                if (src) {
+                    return `<div class="a4-photo-slot"><img src="${escapeHtml(src)}" alt="Gambar ${idx + 1}"></div>`;
+                }
+                return `<div class="a4-photo-slot" style="color:#94A3B8;font-size:11px;font-weight:700;">Gambar ${idx + 1}</div>`;
+            }).join('');
+
+            const descShort = (report.keterangan || '').slice(0, 480);
+
+            return `
+                <div class="a4-one-page-sheet" style="width:100%;max-width:190mm;background:#FFFFFF;color:#0F172A;border:1.5px solid #143F31;border-radius:6px;padding:12px 16px;box-sizing:border-box;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #C5A059;padding-bottom:6px;margin-bottom:8px;">
+                        <div>
+                            <div style="font-family:'Playfair Display',serif;font-weight:800;font-size:15px;color:#143F31;line-height:1.15;">
+                                LAPORAN AKTIVITI RASMI PGLMPPM (2026–2028)
+                            </div>
+                            <div style="font-size:10px;color:#475569;">
+                                Persatuan Guru Lepasan Maktab Perguruan Perempuan Melayu Melaka
+                            </div>
+                        </div>
+                        <div style="text-align:right;font-size:10px;font-weight:700;color:#143F31;background:#FAF8F3;border:1px solid #C5A059;padding:3px 8px;border-radius:4px;">
+                            ${escapeHtml(report.peringkat)} • ${escapeHtml(report.negeri)}
+                        </div>
+                    </div>
+
+                    <div style="font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:#0E2E24;margin-bottom:6px;">
+                        ${escapeHtml(report.nama)}
+                    </div>
+
+                    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#FAF8F3;border:1px solid #E5DEC9;border-radius:5px;padding:6px 10px;font-size:10.5px;margin-bottom:7px;">
+                        <div><strong>Tarikh:</strong> ${escapeHtml(report.tarikh)}</div>
+                        <div><strong>Lokasi:</strong> ${escapeHtml(report.lokasi)}</div>
+                        <div><strong>Negeri:</strong> ${escapeHtml(report.negeri)}</div>
+                    </div>
+
+                    <div style="font-size:11px;line-height:1.42;color:#1E293B;margin-bottom:8px;">
+                        <strong>Keterangan:</strong> ${escapeHtml(descShort)}
+                    </div>
+
+                    <div class="a4-photo-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
+                        ${slots}
+                    </div>
+
+                    <div style="margin-top:8px;padding-top:5px;border-top:1px solid #CBD5E1;display:flex;justify-content:space-between;font-size:9.5px;color:#64748B;">
+                        <span>Dokumen 1 Muka Surat (A4) — Portal Laporan PGLMPPM</span>
+                        <span>Urusetia Agung: Marziyana binti Awang (019-6465550)</span>
+                    </div>
+                </div>
+            `;
         }
 
-        // =========================================================================
-        // 9. INISIALISASI HALAMAN
-        // =========================================================================
+        function openPdfPreview(id) {
+            const report = state.reports.find(r => r.id === id);
+            if (!report) return;
+            state.activePrintReportId = id;
+            const sheetHtml = buildOnePageSheetHtml(report);
+            document.getElementById('pdf-modal-sheet-host').innerHTML = sheetHtml;
+            document.getElementById('print-sheet-container').innerHTML = sheetHtml;
+            document.getElementById('pdf-preview-modal').classList.remove('hidden');
+        }
+
+        function closePdfPreviewModal() {
+            document.getElementById('pdf-preview-modal').classList.add('hidden');
+        }
+
+        function triggerDirectOnePagePrint() {
+            const report = state.reports.find(r => r.id === state.activePrintReportId);
+            if (report) {
+                document.getElementById('print-sheet-container').innerHTML = buildOnePageSheetHtml(report);
+            }
+            window.print();
+        }
+
+        // ==================== LIGHTBOX ====================
+        function openLightbox(src, caption) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox-caption').textContent = caption;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+            document.getElementById('lightbox-img').src = '';
+        }
+
+        // ==================== INISIALISASI ====================
         window.addEventListener('DOMContentLoaded', () => {
-            loadFromStorage();
-            renderPublicNationalPrograms();
-            renderStateBranchContacts(document.getElementById('state-selector').value);
-            renderAjk17Chart();
+            loadStorage();
+            populateStateDropdowns();
+            renderPhotoSlotInputs();
+            renderReportsGrid();
         });
     </script>
 </body>
